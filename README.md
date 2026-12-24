@@ -69,7 +69,7 @@ What you ask for always wins. If you want dark, your brand colour or a sidebar, 
 
 ## What it covers
 
-| | |
+| For | Guides |
 |---|---|
 | **Screens** | [dashboards and admin panels](skills/make-better-ui/references/surface-dashboard.md), [landing pages](skills/make-better-ui/references/surface-landing.md), [web apps](skills/make-better-ui/references/surface-app.md), [forms](skills/make-better-ui/references/surface-form.md), [phones](skills/make-better-ui/references/surface-mobile.md) |
 | **Craft** | [typography](skills/make-better-ui/references/typography.md), [colour and dark mode](skills/make-better-ui/references/color.md), [layout](skills/make-better-ui/references/composition.md), [charts](skills/make-better-ui/references/charts.md), [imagery](skills/make-better-ui/references/imagery.md), [interface text](skills/make-better-ui/references/writing.md) |

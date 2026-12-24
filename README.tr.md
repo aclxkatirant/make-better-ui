@@ -69,7 +69,7 @@ Senin istediğin her zaman önce gelir. Koyu tema, marka rengin ya da yan menü 
 
 ## Neleri kapsar?
 
-| | |
+| Konu | Rehberler |
 |---|---|
 | **Ekranlar** | [dashboard ve yönetim paneli](skills/make-better-ui/references/surface-dashboard.md), [tanıtım sayfası](skills/make-better-ui/references/surface-landing.md), [web uygulaması](skills/make-better-ui/references/surface-app.md), [form](skills/make-better-ui/references/surface-form.md), [telefon](skills/make-better-ui/references/surface-mobile.md) |
 | **İşçilik** | [yazı](skills/make-better-ui/references/typography.md), [renk ve koyu tema](skills/make-better-ui/references/color.md), [düzen](skills/make-better-ui/references/composition.md), [grafik](skills/make-better-ui/references/charts.md), [görsel](skills/make-better-ui/references/imagery.md), [arayüz metni](skills/make-better-ui/references/writing.md) |
