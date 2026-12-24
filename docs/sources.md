@@ -1,6 +1,6 @@
 # Sources
 
-Before the finishing guide was written, these public skills and guides were read, on 24 December 2026. No text was copied. Ideas that were missing here were rewritten in our own words and fitted to this process. Where the sources disagree with each other or with our own tests, the tests decided.
+Before the finishing guide and the motion guide were written, these public skills and guides were read, on 24 December 2026. No text was copied. Ideas that were missing here were rewritten in our own words and fitted to this process. Where the sources disagree with each other or with our own tests, the tests decided.
 
 | Source | Licence | What it changed here |
 |---|---|---|

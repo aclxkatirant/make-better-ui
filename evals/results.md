@@ -12,7 +12,15 @@ Recorded on 24 December 2026. The requests are in [briefs](briefs), and the beha
 
 ## Preference
 
-ROWS
+| Round | Skill | Requests | Skill preferred | Remarks |
+|---|---|---|---|---|
+| 1 | v2 | bakery, webhook service, freelancer finances, tides, hospital ward; three of them also with Haiku | 6 of 8 | Sonnet 4 of 5, Haiku 2 of 3 |
+| 2 | v3 | choir, vet booking, coffee stock, redesign of an order list | 4 of 4 | all subjects new |
+| 3 | v4 | dashboards for shop, solar and subscriptions; monitoring page | 4 of 4 | |
+| 4 | v5 and v6 | the three dashboards again; backup service | 4 of 4 | subscriptions only slightly; only backup was new |
+| 5 | v8 and v9 | knife sharpening by post; animated job board for a print shop | 2 of 2 | both new; knives only slightly, job board clearly |
+
+In round 5 the judges also saw the job board's main animation as a strip of frames. Both clearly preferred the one made with the skill.
 
 Both judges agreed on the overall winner in every pair of every round.
 
@@ -29,14 +37,14 @@ The first dashboards were more useful, but "grey, small and a little cold". That
 
 ## Measured faults
 
-`check.mjs` was run at 1440 and 390 pixels on everything that was compared.
+`check.mjs`, in its present form, was run at 1440 and 390 pixels on every page that was compared.
 
 | | Pages | Pages with at least one measured error |
 |---|---|---|
-| Without the skill | FAULTS_NO |
-| With the skill | FAULTS_YES |
+| Without the skill | 19 | 13 |
+| With the skill | 22 | 1 |
 
-The skill tells the agent to run this checker, so zero is what should happen. It shows that the step is carried out, not that the pages are better. The most frequent faults without it were pale text, pages that scroll sideways, and one dashboard whose script had an error, so that its figures stayed at zero and its charts empty. That agent had not opened its page.
+The skill tells the agent to run this checker, so few faults are what should happen. The one page left has pale chart text that a later version of the checker found. It shows that the step is carried out, not that the pages are better. The most frequent faults without it were pale text, pages that scroll sideways, and one dashboard whose script had an error, so that its figures stayed at zero and its charts empty. That agent had not opened its page.
 
 ## Sameness
 
@@ -51,6 +59,9 @@ A separate agent saw all first-round pages without and with the skill, and count
 - **Freelancer finances, Sonnet:** slightly lost. A word lay across the edge of a panel, and the working lists were below the first screen. Both are rules now, and the first one is measured.
 - **Shop dashboard:** an early version answered "professional" with a loud pink poster. That is why there is a quiet tone. In the final version the judges found black and turquoise more like finance than like textiles.
 - **Again and again:** small text and high density in dashboards. The judges saw reduced pictures, which makes this look worse than at full size, but the point stands.
+- **Placeholders:** on the knife page the price, the blade guard and the cover for lost parcels stood in visible brackets, "unfinished exactly where trust matters". The page without the skill had invented these facts and looked more complete. The skill still asks agents not to invent promises, but now also to write around them and to keep the first screen free of brackets.
+- **A hidden main action:** on the job board the arrow that moves a job was visible only under the pointer. The checker now asks about this.
+- **A stray dot** beside the moving card, caused by the skill's own recipe. Fixed.
 - **Labels crossed by lines** in the solar dashboard. The checker now looks for this.
 
 ## Limits

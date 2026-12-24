@@ -1,6 +1,6 @@
 // Films an animation as a strip of still frames, so you can look at motion.
 // node film.mjs <url|file.html> --click "sel" | --hover "sel" | --press "sel" | --key Escape | --load
-//               [--first "sel"] [--for 600] [--frames 8] [--width 1440] [--out dir] [--reduced]
+//               [--first "sel"] [--for 600] [--frames 8] [--width 1440] [--area "sel"] [--out dir] [--reduced]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { openBrowser, parseArgs, run, SetupError, sleep, toUrl, viewportHeight } from './browser.mjs';
@@ -15,6 +15,7 @@ Options:
   --for ms         how long to film, 100 to 6000 (default 600)
   --frames n       number of frames, 3 to 16 (default 8)
   --width px       viewport width (default 1440)
+  --area "sel"     show only the part covered by these elements (default: whatever changes)
   --reduced        film with "reduce motion" switched on
   --out dir        where to write the image (default: .better-ui next to the file, or in this folder for a URL)`;
 
@@ -36,7 +37,7 @@ const slowClock = `(() => {
 })()`;
 
 run(async () => {
-  const options = parseArgs(process.argv.slice(2), { click: 'value', hover: 'value', press: 'value', key: 'value', load: 'boolean', first: 'value', for: 'value', frames: 'value', width: 'value', out: 'value', reduced: 'boolean' });
+  const options = parseArgs(process.argv.slice(2), { click: 'value', hover: 'value', press: 'value', key: 'value', load: 'boolean', first: 'value', area: 'value', for: 'value', frames: 'value', width: 'value', out: 'value', reduced: 'boolean' });
   const triggers = ['click', 'hover', 'press', 'key', 'load'].filter((name) => options[name]);
   if (options._.length !== 1 || triggers.length !== 1) throw new SetupError(USAGE);
   const whole = (name, fallback, low, high) => {
@@ -108,6 +109,8 @@ run(async () => {
     await sleep(Math.min(1500, length));
     const settled = await page.screenshot();
     if (trigger === 'press') await mouse('mouseReleased', await middle(options.press, 'press'), up);
+    const area = options.area ? await evaluate(`(() => { const r = [...document.querySelectorAll(${JSON.stringify(options.area)})].map((el) => el.getBoundingClientRect()); return r.length ? { l: Math.max(0, Math.min(...r.map((x) => x.left))), t: Math.max(0, Math.min(...r.map((x) => x.top))), r: Math.min(innerWidth, Math.max(...r.map((x) => x.right))), d: Math.min(innerHeight, Math.max(...r.map((x) => x.bottom))) } : null; })()`) : null;
+    if (options.area && (!area || area.r <= area.l || area.d <= area.t)) throw new SetupError(`Nothing on screen matches --area ${options.area}`);
     await page.close();
 
     // Lay the frames out, cut to the area that changes.
@@ -123,7 +126,8 @@ run(async () => {
       const steps = []; let box = null;
       for (let i = 1; i < frames_.length; i++) { const s = differs(frames_[i - 1].px, frames_[i].px); steps.push(s ? s.n * 4 / (W * H) : 0); if (s) box = box ? { l: Math.min(box.l, s.l), t: Math.min(box.t, s.t), r: Math.max(box.r, s.r), d: Math.max(box.d, s.d) } : s; }
       if (!box) return { steps };
-      const pad = 24, x = Math.max(0, box.l - pad), y = Math.max(0, box.t - pad), w = Math.min(W, box.r + pad) - x, h = Math.min(H, box.d + pad) - y;
+      const area = ${JSON.stringify(area)}, pad = area ? 0 : 24; if (area) box = Object.fromEntries(Object.entries(area).map(([k, v]) => [k, Math.round(v)]));
+      const x = Math.max(0, box.l - pad), y = Math.max(0, box.t - pad), w = Math.min(W, box.r + pad) - x, h = Math.min(H, box.d + pad) - y;
       const columns = w > h * 3.2 ? 2 : w > h * 1.3 ? 3 : 4, cell = Math.floor((1600 - 16 * (columns + 1)) / columns), scale = Math.min(2, cell / w, 620 / h);
       document.body.style.cssText = 'margin:0;padding:16px;background:#777;display:grid;grid-template-columns:repeat(' + columns + ',max-content);gap:16px;width:max-content;font:600 15px Arial;color:#fff';
       document.body.replaceChildren(...frames_.map((f) => { const div = document.createElement('div'), c = document.createElement('canvas'); c.width = Math.round(w * scale); c.height = Math.round(h * scale); c.style.display = 'block'; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(f.img, x, y, w, h, 0, 0, c.width, c.height); div.textContent = f.label; div.append(c); return div; }));
@@ -134,7 +138,7 @@ run(async () => {
     const name = `film-${trigger}${options.reduced ? '-reduced' : ''}.png`, path = join(out, name);
     writeFileSync(path, await sheet.screenshot({ x: 0, y: 0, width: result.size[0], height: result.size[1] }));
     console.log(path);
-    console.log(`Changed area: ${result.box[2]}x${result.box[3]} at ${result.box[0]},${result.box[1]}`);
+    console.log(`${options.area ? 'Shown' : 'Changed'} area: ${result.box[2]}x${result.box[3]} at ${result.box[0]},${result.box[1]}`);
     console.log('Share of the screen that changed from frame to frame:');
     result.steps.forEach((s, i) => console.log(`  ${labels[i].padStart(8)} > ${labels[i + 1].padEnd(8)} ${s ? (s * 100).toFixed(2) + '%' : 'still'}`));
     if (page.problems.length) console.log(page.problems.map((p) => `  ${p}`).join('\n'));

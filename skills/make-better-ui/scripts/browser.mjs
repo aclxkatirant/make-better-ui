@@ -71,6 +71,15 @@ export async function openBrowser() {
   let nextId = 0;
   const pending = new Map();
   const listeners = new Set();
+  let closing = false, lost = null;
+  const lose = (why) => {
+    if (closing || lost) return;
+    lost = new SetupError(`The browser went away before the work was done (${why}). Run the command again.`);
+    for (const call of pending.values()) call.fail(lost);
+    pending.clear();
+  };
+  socket.onclose = (event) => lose(`connection closed, code ${event.code}`);
+  child.on('exit', (code) => lose(`exit code ${code}`));
   socket.onmessage = ({ data }) => {
     const message = JSON.parse(data);
     if (!message.id) { for (const listener of listeners) listener(message); return; }
@@ -80,6 +89,7 @@ export async function openBrowser() {
     else call.done(message.result);
   };
   const send = (method, params = {}, sessionId) => new Promise((done, fail) => {
+    if (lost) { fail(lost); return; }
     const id = ++nextId;
     pending.set(id, { done, fail, method });
     socket.send(JSON.stringify({ id, method, params, sessionId }));
@@ -138,10 +148,16 @@ export async function openBrowser() {
       };
     },
     async close() {
+      closing = true;
       child.removeAllListeners('exit');
       const exited = new Promise((done) => child.once('exit', done));
-      await send('Browser.close').catch(() => {});
-      await Promise.race([exited, timeLimit(1000)]);
+      // The browser may leave without answering, so do not wait for the reply itself.
+      send('Browser.close').catch(() => {});
+      if (child.exitCode === null) {
+        let timer;
+        await Promise.race([exited, new Promise((done) => { timer = setTimeout(done, 1500); })]);
+        clearTimeout(timer);
+      }
       if (child.exitCode === null) {
         // On Windows, kill() ends only the main process and leaves its helpers behind.
         if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
@@ -179,8 +195,12 @@ export function parseWidths(text) {
 export const viewportHeight = (width) => (width < 600 ? 844 : width < 1100 ? 1024 : 900);
 
 export async function run(main) {
+  // If Node runs out of work before main is done, that must not look like success.
+  let done = false;
+  process.on('exit', () => { if (!done) { console.error('Stopped before the work was done. Run the command again.'); process.exitCode = 2; } });
   try { process.exitCode = (await main()) ?? 0; } catch (error) {
     console.error(error instanceof SetupError ? error.message : error.stack);
     process.exitCode = 2;
   }
+  done = true;
 }

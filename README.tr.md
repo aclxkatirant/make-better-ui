@@ -53,22 +53,41 @@ Her zamanki gibi iste:
 | [references](skills/make-better-ui/references) | gerektiğinde okunan rehberler: yön, yazı, renk, düzen, malzeme, görsel, grafik, hareket, metin, sakin tasarım, bitiş, eleştiri, yenileme |
 | ekran rehberleri | tanıtım sayfası, dashboard, uygulama, form, telefon |
 | [studies.md](skills/make-better-ui/references/studies.md) | resend.com, vercel.com, cloudflare.com, apple.com, netflix.com ve başka sitelerin neyi nasıl yaptığı (kodlarından okundu) |
+| [motion-recipes.html](skills/make-better-ui/assets/motion-recipes.html) | örnek alınacak animasyonların çalıştığı sayfa: menü, sekme, pencere, sütun değiştiren kart, dönen rakam |
 | `deal.mjs` | modelin alışkanlıklarının dışından başlangıç kısıtları |
 | `look.mjs` | masaüstü ve telefon boyunda, dilimli ve bulanık ekran görüntüleri |
+| `film.mjs` | animasyonu kare kare çeker, böylece agent ona bakabilir |
 | `check.mjs` | kontrast, taşma, kesilen ya da çakışan yazı, grafik, odak ve font denetimi, ayrıca alışkanlıklar hakkında sorular |
 | `fonts.mjs` | Google fontunun gerçekten var olduğunu ve ğ, ş, İ gibi harfleri içerdiğini kontrol eder |
 
-Denetim betiği tek başına da çalışır:
+Denetim ve film betikleri tek başına da çalışır:
 
 ```
 node skills/make-better-ui/scripts/check.mjs https://example.com
+node skills/make-better-ui/scripts/film.mjs sayfa.html --click "#menu"
 ```
+
+### Animasyon
+
+Agent ekran görüntüsünde hareketi göremez, bu yüzden yaptığı animasyonlar çoğu zaman ortasında bozuktur. `film.mjs` sayfayı yavaşlatır ve kareleri yan yana dizer:
+
+![Aynı kartın bir sonraki sütuna geçişi, kare kare, skill'siz ve skill'li](docs/images/motion.webp)
+
+*Aynı istek, skill'siz ve skill'li. Üstte kart sütununun kenarında kesiliyor ve kararmış bir sayfanın altında kalıyor. Altta bütün hâlde ilerliyor. Filmde kartın yanında beliren fazladan nokta, tarifte sonradan düzeltildi.*
 
 ## İşe yarıyor mu?
 
 Aynı isteği aynı modele skill'li ve skill'siz verdik. Hangisinin hangisi olduğunu bilmeyen iki hakem seçti. Hakemler de yapay zekâ modeliydi.
 
-RESULTS_TABLE
+| Tur | İstekler | Skill'li olan seçildi |
+|---|---|---|
+| İlk sürüm | 8 (beş konu, iki model) | 6 |
+| Üçüncü sürüm | 4 yeni konu | 4 |
+| Dashboard'lar ve sakin bir sayfa | 4 | 4 |
+| Değişikliklerden sonra yine dashboard'lar | 4, biri yeni konu | 4 |
+| Son sürüm: tanıtım sayfası ve animasyonlu iş panosu | 2 yeni konu | 2 |
+
+İki hakem her seferinde aynı kazananı seçti.
 
 Bunu temkinli oku: her istek için tek deneme yapıldı, istek sayısı az, hakemler yapay zekâ ve skill turlar arasında geliştirildi. Karşılaştırma, **hiç** tasarım skill'i kullanmayan bir agent'la yapıldı, başka skill'lerle değil. Güçlü bir model, ayrıntılı bir tasarım isteğiyle skill olmadan da iyiydi. Skill'in kaybettikleri dahil bütün ayrıntılar [evals/results.md](evals/results.md) dosyasında (İngilizce).
 
@@ -84,6 +103,6 @@ Bunu temkinli oku: her istek için tek deneme yapıldı, istek sayısı az, hake
 
 ## Teşekkür
 
-Bitiş rehberi yazılmadan önce herkese açık birkaç skill ve rehber okundu. Her birinden ne öğrenildiği [docs/sources.md](docs/sources.md) dosyasında.
+Bu skill yazılırken herkese açık birkaç skill ve rehber okundu. Her birinden ne öğrenildiği [docs/sources.md](docs/sources.md) dosyasında.
 
 [MIT](LICENSE)

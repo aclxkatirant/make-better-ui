@@ -139,7 +139,8 @@ function rearrange(root, change, lead) {
     const time = { duration: Math.min(420, 260 + Math.hypot(x, y) * .2), easing: move }, copy = el.cloneNode(true);
     copy.removeAttribute('data-id'); copy.removeAttribute('id'); copy.inert = true; copy.ariaHidden = 'true';
     Object.assign(copy.style, { position: 'fixed', left: now.left + 'px', top: now.top + 'px', width: now.width + 'px', height: now.height + 'px', margin: 0, zIndex: 50, pointerEvents: 'none' });
-    root.append(copy); copies.set(el, copy);
+    // Next to the original, so it looks the same. If the column has `contain`, `container-type` or a transform, it would cut the copy: use root.append(copy) then.
+    el.after(copy); copies.set(el, copy);
     // An ancestor with a transform or filter shifts fixed elements, so correct by what it did.
     const at = copy.getBoundingClientRect();
     copy.style.left = 2 * now.left - at.left + 'px'; copy.style.top = 2 * now.top - at.top + 'px';

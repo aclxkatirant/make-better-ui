@@ -37,6 +37,8 @@ Patterns that have worn out: "X, without the Y", "Not just A. B.", "Your laptop 
 
 No made-up customers, logos, quotes, ratings, user counts, prices, certifications or opening hours presented as real. Leave the section out, or mark the value visibly: `[street and number]`. List them in your final message. Placeholders in a finished-looking page get published.
 
+A page full of brackets looks unfinished, and it does so exactly where trust matters. So write around what you do not know: the button says "Order a box", without a price. Keep the first screen free of brackets, and gather the open facts in one place further down. In an app or a dashboard, sample data is expected: make it plausible, and list it at the end.
+
 ## Languages other than English
 
 Write in the language. Do not translate English marketing into it.

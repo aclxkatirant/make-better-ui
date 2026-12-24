@@ -96,6 +96,7 @@ node <skill>/scripts/film.mjs page.html --click ".card button"
 node <skill>/scripts/film.mjs page.html --first ".card" --click "#move" --for 500
 node <skill>/scripts/film.mjs page.html --first "#menu" --key Escape --for 250
 node <skill>/scripts/film.mjs page.html --load --for 900
+node <skill>/scripts/film.mjs page.html --click "#move" --area ".column"   # larger frames of one part
 ```
 
 It slows the page down and lays the frames side by side. Film every movement that people trigger often, and the closing as well as the opening. Open the image and ask of each frame:

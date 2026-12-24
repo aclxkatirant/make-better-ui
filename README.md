@@ -53,22 +53,41 @@ Ask as you normally would:
 | [references](skills/make-better-ui/references) | guides that are read when needed: direction, type, colour, composition, material, imagery, charts, motion, writing, quiet designs, the finishing pass, critique, redesign |
 | surface guides | landing pages, dashboards, apps, forms, phones |
 | [studies.md](skills/make-better-ui/references/studies.md) | what resend.com, vercel.com, cloudflare.com, apple.com, netflix.com and others do, read from their code |
+| [motion-recipes.html](skills/make-better-ui/assets/motion-recipes.html) | a running page with animations to take from: menus, tabs, dialogs, cards that change columns, rolling digits |
 | `deal.mjs` | starting constraints from outside the model's habits |
 | `look.mjs` | screenshots at desktop and phone size, in slices, and blurred |
+| `film.mjs` | films an animation frame by frame, so that the agent can look at it |
 | `check.mjs` | contrast, overflow, clipped or colliding text, charts, focus, fonts, and questions about habits |
 | `fonts.mjs` | checks that a Google font exists and has the letters you need, such as ğ, ş, İ |
 
-The checker also works on its own:
+The checker and the camera also work on their own:
 
 ```
 node skills/make-better-ui/scripts/check.mjs https://example.com
+node skills/make-better-ui/scripts/film.mjs page.html --click "#menu"
 ```
+
+### Animation
+
+An agent cannot see movement in a screenshot, so its animations are often broken in the middle. `film.mjs` slows the page down and lays the frames side by side:
+
+![The same card moving to the next column, frame by frame, without and with the skill](docs/images/motion.webp)
+
+*The same request, answered without and with the skill. Above, the card is cut off at the edge of its column, under a dimmed page. Below, it stays whole. The film also shows a stray dot beside the card, which has been fixed in the recipe since.*
 
 ## Does it work?
 
 We gave the same request to the same model with and without the skill, and asked two judges, who did not know which was which, to choose. The judges were AI models as well.
 
-RESULTS_TABLE
+| Round | Requests | Skill preferred |
+|---|---|---|
+| First version | 8 (five subjects, two models) | 6 |
+| Third version | 4 new subjects | 4 |
+| Dashboards and a quiet page | 4 | 4 |
+| Dashboards again, after changes | 4, one of them new | 4 |
+| Latest version: a landing page and an animated job board | 2 new subjects | 2 |
+
+Both judges chose the same winner every time.
 
 Read this with care: one attempt per request, few requests, AI judges, and the skill was improved between the rounds. The comparison is with an agent that uses **no** design skill, not with other skills. A strong model with a detailed design prompt was already good without it. The details, including what the skill lost, are in [evals/results.md](evals/results.md).
 
@@ -84,6 +103,6 @@ Read this with care: one attempt per request, few requests, AI judges, and the s
 
 ## Thanks
 
-Several public skills and guides were read before the finishing guide was written. What was learned from each is in [docs/sources.md](docs/sources.md).
+Several public skills and guides were read while this one was written. What was learned from each is in [docs/sources.md](docs/sources.md).
 
 [MIT](LICENSE)

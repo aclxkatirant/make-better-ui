@@ -267,6 +267,8 @@ export function auditPage() {
   const loops = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && visible(a.effect.target));
   const vague = [...document.querySelectorAll('a, button, input, select, [role=button]')].filter((el) => { const s = getComputedStyle(el); return s.transitionProperty === 'all' && parseFloat(s.transitionDuration) > 0; });
   if (vague.length) look.push({ title: `transition: all on ${vague.length} control(s). Name the properties, or size and focus rings will animate too`, items: group(vague.map(label), 3) });
+  const unseen = [...document.querySelectorAll('button, a[href], [role="button"]')].filter((el) => { const s = getComputedStyle(el); return Number(s.opacity) < 0.05 && s.pointerEvents !== 'none' && el.offsetWidth > 10 && el.offsetHeight > 10 && el.checkVisibility({ visibilityProperty: true }) && (!el.parentElement || el.parentElement.checkVisibility({ opacityProperty: true })); });
+  if (unseen.length) look.push({ title: `${unseen.length} control(s) that cannot be seen until the pointer is on them. Is one of them the main action?`, items: group(unseen.map(label), 4) });
   if (loops.length) ask.push({ title: `${loops.length} animation(s) that never stop. Is something live there?`, items: group(loops.map((a) => label(a.effect.target)), 4) });
   const [ground] = [document.body, root].map((el) => rgba(getComputedStyle(el).backgroundColor)).filter((c) => c[3] > 0.9);
   if (ground) {

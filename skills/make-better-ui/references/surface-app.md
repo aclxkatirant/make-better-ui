@@ -22,7 +22,7 @@ For each number, ask: compared with what, and what should I do about it? A figur
 
 - Text left, numbers right with tabular figures, headers aligned with their column.
 - Lines or tone between rows, seldom both. Row height 32 to 44px for scanning, more if each row is a decision.
-- The first column identifies. The most frequent action is visible, the others appear in the row on hover and on focus, or in a menu.
+- The first column identifies. The most frequent action is visible at rest, without hovering: people cannot use what they cannot see. The others appear in the row on hover and on focus, or in a menu.
 - Sort by what needs attention, and say what the order is.
 - Plan for 0, 1, 7 and 700 rows.
 
