@@ -80,7 +80,7 @@ const QUIET_GROUNDS = [
 // Quiet designs tend to come out grey and cold. Each hand gets one place for warmth or weight.
 const PRESENCE = [
   'The main element stands on its own deep ground, close to black in the dealt hue. Everything else is light.',
-  'A title sentence at 32 to 44px with a lot of room around it. All other type stays small.',
+  'A title sentence at 32 to 44px with a lot of room around it. All other type stays between 13 and 15px.',
   'The dealt hue as a family: a pale tint for the selected area, the full tone for data, a very deep one for text.',
   'The things themselves in small: pictures, swatches or drawn silhouettes in the rows and marks.',
   'One drawing with far more care than it needs: fine lines, exact joins, large enough to look at for its own sake.',
