@@ -1,0 +1,1 @@
+Build a website for a community choir in a mid-sized town. They want new members, especially people who think they cannot sing. No audition, rehearsals on Tuesday evenings, two concerts a year. Visitors should lose their fear and come to a trial rehearsal.

@@ -37,7 +37,7 @@ Read [direction.md](references/direction.md) now. In short:
 
 **a. Write the reflex.** The design you would produce without thinking, in one line: ground colour, typeface, layout, accent. Be honest. For most briefs today it is an off-white or cream page, a characterful serif, text on the left with a box on the right, one rust or green accent. This candidate is out.
 
-**b. Deal.** Run this. It gives you starting constraints from outside your own habits:
+**b. Deal.** Run this. It gives you starting constraints from outside your own habits, and takes two of the usual solutions off the table:
 
 ```bash
 node <skill>/scripts/deal.mjs --for page     # landing pages, sites, editorial
@@ -56,7 +56,7 @@ The second one describes what the page is *dressed as*. Take the nouns away and 
 
 ## 3. Decide, in writing
 
-Copy [DESIGN.template.md](assets/DESIGN.template.md) to `DESIGN.md` in the project (or add to the design document that exists) and fill in **every line** before writing UI code. Each decision carries a *because* that mentions this product. "Because it feels calm and trustworthy" fits every product, so it is not a reason.
+Copy [DESIGN.template.md](assets/DESIGN.template.md) to `DESIGN.md` in the project (or add to the design document that exists) and fill in **every line** before writing UI code. If you may only deliver a single file, write it in a temporary folder. Fill it in all the same. Each decision carries a *because* that mentions this product. "Because it feels calm and trustworthy" fits every product, so it is not a reason.
 
 Read the guides for the decisions you are making:
 
@@ -112,6 +112,8 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 - [ ] Can you point to the idea in the largest thing on the page **and** in a small one?
 - [ ] Does each colour mean something, or is it there because the page needed colour?
 - [ ] Is there one clear jump in scale, with one thing much larger than everything else?
+- [ ] Does the main headline avoid the shape "X is down. Your Y isn't" and the other patterns in writing.md?
+- [ ] For tools: are all the things the request asks for visible on the first screen at its real size?
 - [ ] Does it differ from your reflex line in ground, type **and** layout?
 - [ ] Have you opened the desktop and the phone screenshots after your last change?
 

@@ -1,0 +1,1 @@
+Build the appointment booking flow for a small veterinary practice. Owners choose what is wrong with their animal, a vet and a time, then leave their contact details. Many are worried and on their phone. Urgent cases must be told to call at once instead of booking.

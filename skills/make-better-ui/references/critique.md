@@ -28,13 +28,16 @@ Compare that with the ranking you planned. If the eye goes somewhere else, this 
 - Squint: one clear mass, or several equal ones?
 - Is there dead space nobody decided on, for example a half-empty column beside a long one, or a narrow container in the middle of a wide window?
 - Do two sections in a row have the same structure?
+- Is something moving? The picture you just took shows what many visitors see first. If the drawing is half empty in it, start from the finished state.
 
 **Type**
+- Is the headline one of the worn-out patterns in [writing.md](writing.md)?
 - Is there one real jump in scale? Are headline breaks where the sense breaks? Any single word alone on a line?
 - Any accidental size, or text too small for the distance?
 
 **Detail** (look at the slices at full size)
 - Do edges line up? Are gaps equal where they claim to be?
+- Does large type touch the next line (a g above a Y), or straddle an edge so that it looks like a mistake? If an overlap is intended, make it unmistakable. If not, remove it.
 - Do labels collide, touch lines or leave their boxes? Look closely at charts, at drawings and at the end of long words.
 - Do the smallest elements belong to the same physics as the biggest one?
 

@@ -1,0 +1,1 @@
+Build the stock screen for a small coffee roaster with two employees. They need to see how much green coffee is left of each origin, what has to be roasted today for the open orders, and what to reorder before it runs out. They use it on a laptop next to the roasting machine.

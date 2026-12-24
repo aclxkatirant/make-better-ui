@@ -18,6 +18,7 @@ For each one you find in your own work: give a reason that is true only for this
 | Near-black ground with one bright accent | "technical", "premium" | used in the dark, or bright content | When and where is this read? |
 | Purple to blue or pink gradient | old default of UI kits | the brand has it on purpose | Which one colour has the job? |
 | One enormous number and little else | an easy way to look bold | the number is the answer, and its world is on the page too | What would a stranger think is offered here? |
+| A horizontal axis with a "now" line | every mechanism can be drawn over time | position in time is what people need to read | Could it be a depth, a crowd, a gap or a path? |
 | Three equal feature cards | content arrives in threes | the three are really equal | Which one matters most? |
 | Row of stat cards at the top of an app | dashboard template | each number is acted on daily | Which number answers the question? |
 | A coloured line on the left edge of a card | cheap way to show a status | it encodes something and is the only marker | Can position or size say it? |

@@ -9,10 +9,14 @@ import { FONTS } from './fonts.mjs';
 const CARRIERS = {
   both: [
     'The mechanism, running. The product does its job on screen, with data people can touch or change.',
-    'One figure or one sentence, enormous. It is the answer to the question people came with.',
+    'One sentence, set very large. It is the answer to the question people came with.',
     'A drawing made from the data: not a chart from a library, but a shape only this data would have.',
     'One colour that means one thing. It appears wherever that thing is true and nowhere else.',
-    'A scale people can read across: time, distance, quantity or distance to a limit, spanning the full width.',
+    'A scale people can read: distance, depth, weight, temperature or closeness to a limit. It may run down, around or inwards.',
+    'One kind of unit, repeated many times. Each unit is one real thing, and the crowd makes the picture.',
+    'A shape that is missing something. The gap is what the product fills.',
+    'A path that people follow with their eyes, from the first step to the last, through the whole page.',
+    'Two things that touch, overlap or fit into each other. Where they meet is the point.',
     'A change of state. The whole surface looks different before and after, open and closed, safe and late.',
   ],
   page: [
@@ -87,6 +91,19 @@ const VOICES = {
   sharp: 'high-contrast display: only above 48px, never for text',
   odd: 'peculiar: strong flavour, only when the idea asks for exactly this',
 };
+// Habits this skill produced itself in testing. Two of them are taken away at random each time,
+// so that they never become a house style and never become a fixed list to write around either.
+const OFF_THE_TABLE = [
+  'a horizontal time axis or timeline',
+  'one enormous number as the main element',
+  'diagonal hatching',
+  'thin rules that divide the screen into panels',
+  'heavy black sans-serif for the main statement',
+  'a flat saturated ground on the first screen',
+  'a huge statement at the top left',
+  'a horizontal bar that fills up',
+];
+
 const FOR_APP = ['wide', 'condensed', 'plain', 'humanist', 'slab', 'round'];
 
 function random(seed) {
@@ -117,6 +134,7 @@ run(() => {
   const voices = shuffled(kind === 'app' ? FOR_APP : Object.keys(VOICES));
 
   console.log(`Three questions stay yours: what is the mechanism, what is the one job, which direction wins.\nSeed ${seed} (repeat with --seed ${seed})`);
+  console.log(`\nOFF THE TABLE this time, in all three directions:\n  - ${shuffled(OFF_THE_TABLE).slice(0, 2).join('\n  - ')}`);
   for (let i = 0; i < hands; i++) {
     const fonts = shuffled(FONTS[voices[i]]).slice(0, 3);
     console.log(`\nHAND ${'ABCDEF'[i]}`);
@@ -128,6 +146,7 @@ run(() => {
     for (const font of fonts) console.log(`              ${font.split(':')[0].replaceAll('+', ' ').padEnd(28)} family=${font}`);
   }
   console.log(`\nLoad fonts with https://fonts.googleapis.com/css2?family=...&family=...&display=swap, copying the family values exactly.
+If the one job truly cannot be done without something that is off the table, use it, and write the reason in DESIGN.md.
 Take one hand whole as a starting point for each direction. Trading parts between hands leads back to the safe middle.
 Check the text font in the real language of the page, and pick a quiet partner if the dealt voice is only for display.`);
 });

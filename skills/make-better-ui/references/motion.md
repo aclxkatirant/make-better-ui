@@ -13,7 +13,7 @@ Motion explains a change. Without a change to explain, leave it out.
 
 Every section fading up as you scroll, cards lifting on hover, counters running up to a number, parallax, drifting backgrounds, pulsing dots on things that are not live, text that types itself. They delay reading and are the same on every site.
 
-Content is visible without scrolling, without JavaScript and before any animation runs. Never start from `opacity: 0` and depend on an observer to show text.
+Content is visible without scrolling, without JavaScript and before any animation runs. Never start from `opacity: 0` and depend on an observer to show text. **A drawing that animates is complete in its first frame.** Show the finished picture, and play the process on request or once, from full to full.
 
 ## Numbers
 

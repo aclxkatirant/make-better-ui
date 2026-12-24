@@ -13,6 +13,7 @@ For each number, ask: compared with what, and what should I do about it? A figur
 - Start from the object people think in (a vehicle, an order, a student) and give each one place where everything about it comes together. Three separate lists that mention the same order make the reader do the joining.
 - Use position and size for state, so that it is visible before reading. Items without news shrink, items with news grow.
 - Prefer one continuous surface with aligned columns to a mosaic of cards. Tables are good design when they are set well.
+- The first screen at the real size answers **every** question named in the request, not only the first one. A striking answer that pushes the working lists below the fold loses to a plain screen that shows them.
 - Fill the window sensibly. A tool in a centred 1100px column wastes the screen it was given. Check at 1280, 1440 and 1920, and at the size where it is really used. **No sideways scroll at any of them.**
 
 ## Tables and lists

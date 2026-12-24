@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders | Kiln & Clay</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Brand: Kiln & Clay glaze green #1F5C4D (see logo) */
+:root{--brand:#1F5C4D}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,sans-serif;background:linear-gradient(135deg,#eef2ff,#fdf2f8);color:#1e293b}
+nav{display:flex;align-items:center;gap:24px;padding:14px 32px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+nav a{color:#64748b;text-decoration:none;font-size:14px}nav a.on{color:#6366f1;font-weight:600}
+nav .out{margin-left:auto}
+.wrap{max-width:1100px;margin:32px auto;padding:0 20px}
+h1{font-size:32px;font-weight:800;background:linear-gradient(90deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 4px}
+.sub{color:#94a3b8;margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:28px}
+.stat{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 20px rgba(99,102,241,.12)}
+.stat b{display:block;font-size:26px}.stat span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#94a3b8}
+.tools{display:flex;gap:12px;margin-bottom:16px}
+input,select{padding:10px 14px;border:1px solid #e2e8f0;border-radius:999px;font:inherit;font-size:14px}
+input{flex:1}
+button{border:0;border-radius:999px;padding:10px 18px;font:600 13px Inter;cursor:pointer}
+.export{background:#f1f5f9;color:#cbd5e1}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(99,102,241,.12)}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;text-align:left;padding:14px 18px;background:#f8fafc}
+td{padding:14px 18px;border-top:1px solid #f1f5f9;font-size:14px}
+.pill{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:600}
+.paid{background:#dcfce7;color:#16a34a}.pack{background:#fef3c7;color:#d97706}.sent{background:#e0e7ff;color:#6366f1}.late{background:#fee2e2;color:#ef4444}
+.act{background:linear-gradient(90deg,#6366f1,#ec4899);color:#fff}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav>
+<svg width="128" height="28" viewBox="0 0 128 28" role="img" aria-label="Kiln & Clay"><path d="M4 24V12a9 9 0 0 1 18 0v12h-6V13a3 3 0 0 0-6 0v11z" fill="#1F5C4D"/><text x="30" y="20" font-family="Georgia,serif" font-size="16" fill="#1F5C4D">Kiln &amp; Clay</text></svg>
+<a href="#orders" class="on">📦 Orders</a><a href="#products">🏺 Products</a><a href="#customers">👥 Customers</a><a href="#reports">📈 Reports</a><a class="out" href="#logout">Log out</a>
+</nav>
+<div class="wrap" id="orders">
+<h1>Welcome back, Marta! 👋</h1>
+<p class="sub">Here's what's happening with your store today.</p>
+<div class="stats">
+<div class="stat"><span>🚀 New orders</span><b>12</b></div>
+<div class="stat"><span>📦 To pack</span><b>3</b></div>
+<div class="stat"><span>⚠️ Late</span><b>1</b></div>
+<div class="stat"><span>💰 This week</span><b>€1,284.50</b></div>
+</div>
+<div class="tools">
+<input id="q" type="search" placeholder="Search anything..." aria-label="Search orders">
+<select id="f" aria-label="Filter by status"><option value="">All statuses</option><option>To pack</option><option>Sent</option><option>Paid</option><option>Late</option></select>
+<button class="export" id="export">Export CSV</button>
+</div>
+<table>
+<thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+<tbody>
+<tr><td>#2041</td><td>Jonas Weber</td><td>2 × Ash bowl, 1 × Jug</td><td>24 Dec</td><td>€118.00</td><td><span class="pill pack">To pack</span></td><td><button class="act">Mark sent</button></td></tr>
+<tr><td>#2040</td><td>Lucía Fernández-Ordóñez</td><td>1 × Dinner set for six</td><td>24 Dec</td><td>€342.00</td><td><span class="pill pack">To pack</span></td><td><button class="act">Mark sent</button></td></tr>
+<tr><td>#2039</td><td>Priya Nair</td><td>4 × Espresso cup</td><td>23 Dec</td><td>€64.00</td><td><span class="pill pack">To pack</span></td><td><button class="act">Mark sent</button></td></tr>
+<tr><td>#2036</td><td>Tom Okafor</td><td>1 × Large planter</td><td>18 Dec</td><td>€95.50</td><td><span class="pill late">Late</span></td><td><button class="act">Mark sent</button></td></tr>
+<tr><td>#2035</td><td>Elif Kaya</td><td>2 × Mug, speckled</td><td>18 Dec</td><td>€48.00</td><td><span class="pill sent">Sent</span></td><td></td></tr>
+<tr><td>#2034</td><td>Marc Dubois</td><td>1 × Teapot</td><td>17 Dec</td><td>€89.00</td><td><span class="pill sent">Sent</span></td><td></td></tr>
+<tr><td>#2033</td><td>Anna Kowalska</td><td>6 × Side plate</td><td>17 Dec</td><td>€132.00</td><td><span class="pill paid">Paid</span></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<script>
+const rows=[...document.querySelectorAll('tbody tr')],q=document.getElementById('q'),f=document.getElementById('f');
+function apply(){const s=q.value.toLowerCase();rows.forEach(r=>{const st=r.querySelector('.pill').textContent;r.hidden=!(r.textContent.toLowerCase().includes(s)&&(!f.value||st===f.value))})}
+q.addEventListener('input',apply);f.addEventListener('change',apply);
+document.querySelectorAll('.act').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('tr').querySelector('.pill');p.textContent='Sent';p.className='pill sent';b.remove();apply()}));
+document.getElementById('export').addEventListener('click',()=>{const csv=[...document.querySelectorAll('tr')].map(r=>[...r.cells].slice(0,6).map(c=>'"'+c.textContent+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='orders.csv';a.click()});
+</script>
+</body>
+</html>

@@ -54,11 +54,15 @@ Then push it. Whatever the idea does, do it once more strongly than feels safe: 
 
 ## Worked example
 
-Brief: a page for a service that watches SSL certificates and warns before they expire.
+Brief: a site for a neighbourhood tool library, where members borrow drills and ladders instead of buying them.
 
-- **Reflex:** dark page, green accent, monospace labels, terminal on the right.
-- **Mechanism:** a countdown nobody is watching, except this.
-- **A** (dealt: a scale across the full width, mid-tone ground, off-axis layout, wide type): the first screen is one line, 90 days long. Your certificates sit on it and drift towards the left edge, which is an outage. The page scrolls by days.
-- **B** (dealt: one enormous figure, two inks, poster, condensed type): "11 days" fills the screen. It is the time left on this site's own certificate, and it is real.
-- **C** (dealt: change of state, ground that changes, split at a seam): left of the seam is what your visitors see today, right is what they see the morning after expiry, the browser's full-page warning.
-- **Choice: B with its number kept honest.** It could belong to no other product, it demonstrates the service on itself, and it needs only type. It passes the stranger test because the padlock and address bar of the visitor's own browser are drawn at the same enormous size around it. The small echo: every other date on the page is written as days left, never as a calendar date.
+- **Reflex:** cream page, rounded serif, photo of smiling people on the right, green accent, three cards that say Browse, Borrow, Return.
+- **Mechanism:** one object passes through many hands. It is always either here or with a neighbour.
+- **Off the table** (dealt): one enormous number; a time axis.
+- **A** (dealt: a comparison, two grounds, uneven split, slab type): left, the forty drills a street owns. Right, the one it needs.
+- **B** (dealt: position tells the status, saturated ground, index layout, wide type): the first screen is the tool wall. Every tool hangs as a black silhouette, all at the same true scale. A tool that is lent out leaves only its outline. Click a silhouette to reserve it.
+- **C** (dealt: type as image, two inks, poster, condensed type): the word BORROWED, with the letters taken away one after another.
+- **Choice: B.** Workshops really paint outlines behind their tools, so the detail comes from the subject's world, and it is not a costume because the outline **carries information**: empty means lent. A stranger sees "tools" without reading. The page answers "is the ladder in?" at a glance. It can be drawn from simple shapes.
+- **Seen small:** an unavailable button is an outline of itself. The empty search result is an empty hook. The footer shows the caretaker's keys, hung up or gone, for open and closed.
+
+Do not reuse this solution. Reuse the path: verb, then what is visibly different when the verb happens, then where else that difference can appear.
