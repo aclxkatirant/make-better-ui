@@ -8,7 +8,7 @@ It answers three things: what is this, is it for me, what can I do now. The stro
 
 - One statement, one sentence of explanation if needed, one main action. The secondary action is a text link.
 - The carrier of the idea takes the area. If it sits in a box beside the headline, try giving it the full width with the headline inside it, or make it the headline.
-- Something real is visible: today's bread, an event waiting, tonight's tide, the actual price.
+- Something real is visible: tonight's film, a seat that is still free, the actual price.
 - On local and practical sites (shops, restaurants, clinics), the first screen is the answer: open now, what there is, where, how to call. Atmosphere comes from how these facts are set.
 
 ## The rest of the page
@@ -17,7 +17,7 @@ Write the visitor's questions in the order in which they arise, and give each on
 
 - Every section shows its point in the form that suits it: a comparison is drawn to scale, steps are numbered, code can be copied, a promise is demonstrated.
 - Neighbouring sections differ in structure and density.
-- Doubts are answered plainly and with specifics. "What if Relaypost is down?" is a better section than a testimonial.
+- Doubts are answered plainly and with specifics. "What happens to my data if you shut down?" is a better section than a testimonial.
 - Repeat the action where a decision ripens, usually after the mechanism and at the end.
 
 ## Navigation and footer

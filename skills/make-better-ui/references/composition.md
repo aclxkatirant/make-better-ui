@@ -30,7 +30,7 @@ Each is sometimes correct. Use one because of what the content is, and change it
 
 **Emptiness.** Space is strongest when it is uneven. A large empty area next to a dense one reads as confidence. The same 96px everywhere reads as a template.
 
-**Density.** Match it to the use. Somebody who works in a screen for hours wants more on it. Somebody deciding whether to visit a museum wants one thing.
+**Density.** Match it to the use. Somebody who works in a screen for hours wants more on it. Somebody deciding whether to go to a concert wants one thing.
 
 ## Spacing
 

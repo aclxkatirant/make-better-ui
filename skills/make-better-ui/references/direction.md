@@ -1,6 +1,6 @@
 # Finding the idea
 
-An idea is a sentence that tells you what to do in places you have not thought about yet. "Modern and trustworthy" does not tell you what a divider looks like. "Yellow means we are holding your event" does.
+An idea is a sentence that tells you what to do in places you have not thought about yet. "Modern and trustworthy" does not tell you what a divider looks like. "Black means rubber left" does.
 
 ## Start from the mechanism, not the wardrobe
 
@@ -8,20 +8,20 @@ Every product has a **wardrobe** (the objects, papers and materials around it) a
 
 | Product | Wardrobe (leads to costume) | Mechanism (leads to design) |
 |---|---|---|
-| Webhook retries | mailroom, stamps, telegrams | something waits in the middle until the other side is ready |
-| Savings runway | ledger, statement, coins | time gets longer or shorter; money turns into months |
-| Bakery | flour, kraft paper, wood | twice a day there is a lot, and then it runs out |
-| Ward handover | clipboard, chart sheet | responsibility for 24 people moves from one person to another |
-| Tide exhibition | old charts, brass | the same place is land and sea on the same day |
+| Tyre wear for van fleets | garage, stencil, oil | something gets thinner with every kilometre until it is unsafe |
+| Library holds | index cards, date stamps | one book passes through a line of people |
+| Language exchange | passports, luggage tags | two people each have the half the other one needs |
+| Snow report | enamel signs, wool | a depth that changed overnight decides what is open |
+| Allotment watering rota | seed packets, twine | the ground dries out unless somebody comes in time |
 
 Ways to find it:
 
-- Say what the product does using only a **physical verb**: hold, drain, fill, sort, cross, shrink, wait, stack, overlap, cool down, hand over.
+- Say what the product does using only a **physical verb**: drain, fill, sort, cross, shrink, wait, stack, overlap, cool down, wear out, take turns.
 - Ask what is true **before and after** someone uses it, and draw the difference.
 - Ask what the person is **afraid of** or hoping for, and show exactly that quantity.
 - Look for a **number that moves**. What is its natural shape: a level, a distance, a count, a gap?
 
-The wardrobe is allowed back later, in small doses, when it carries information. A magenta mark on a map-like page works because it means "do not miss this", as it does on sea charts. A paper texture means nothing.
+The wardrobe is allowed back later, in small doses, when it carries information. A dashed line on a page about sewing works because it means "cut here", as it does on a pattern. A paper texture means nothing.
 
 ## From sentence to screen
 

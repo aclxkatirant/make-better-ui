@@ -2,7 +2,7 @@
 
 ## Give each colour a job
 
-Before picking values, finish this sentence for every colour: "This colour appears if and only if ___." A yellow that means "held by us" works in the diagram, in a table row, on the button that frees a held event, and on the pricing line about storage. A yellow that is "the accent" ends up on whatever looked empty.
+Before picking values, finish this sentence for every colour: "This colour appears if and only if ___." A green that means "this seat is free" works in the seating plan, in the list of dates, on the button that takes a seat, and in the sentence that says how many are left. A green that is "the accent" ends up on whatever looked empty.
 
 Usually enough: a ground, an ink, one colour with the main job, and status colours that appear only with status. Every further colour needs its own sentence.
 
@@ -28,7 +28,7 @@ Work in OKLCH, because equal steps look equal there.
 :root {
   --ground: oklch(0.86 0.045 235);
   --ink:    oklch(0.24 0.045 235);   /* same hue as the ground, not grey */
-  --held:   oklch(0.80 0.165 78);    /* events we are holding, nothing else */
+  --free:   oklch(0.80 0.165 145);   /* a seat you can take, nothing else */
   --late:   oklch(0.50 0.19 27);     /* overdue, nothing else */
 }
 ```
@@ -36,7 +36,7 @@ Work in OKLCH, because equal steps look equal there.
 - Give the neutrals the hue of the ground. Pure grey on a tinted ground looks dirty.
 - Secondary text: mix ink towards the ground until contrast is about 5:1 to 6:1, or keep full ink and use size and weight. Two text tones cover nearly everything.
 - Avoid pairing colours of equal lightness. They vibrate and vanish for colour-blind people. Compare the screenshot in greyscale.
-- Take unexpected neighbours over complementary pairs: petrol and marigold, brick and lilac, bottle green and pink.
+- Take unexpected neighbours over complementary pairs: moss and pink, brick and lilac, plum and pale lime.
 - The proportions are the palette. The same three colours at 80/15/5 and at 40/40/20 are two different designs.
 
 ## Gradients

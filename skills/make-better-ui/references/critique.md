@@ -12,7 +12,7 @@ Open, in this order: desktop first screen, squint, desktop full page, the slices
 
 ## 2. Describe before judging
 
-Write down, for the first screen, only what is visible: "A large yellow area with a black headline in the top left. Below it three columns, of which the right one is darkest. My eye goes to the dark column, then the headline, then the number 42."
+Write down, for the first screen, only what is visible: "A large green area with a white headline in the top left. Below it a seating plan, and to the right a dark panel. My eye goes to the dark panel, then the headline, then the plan."
 
 Compare that with the ranking you planned. If the eye goes somewhere else, this is the first thing to fix.
 
@@ -50,7 +50,7 @@ Compare that with the ranking you planned. If the eye goes somewhere else, this 
 
 Write the three weakest things as observation, reason and change:
 
-> The booking panel is the same size as the opening hours, so nothing asks to be pressed. Change: make it the full-width band with the tide curve, and turn the hours into one line of text.
+> The seating plan is the same size as the programme notes, so nothing asks to be pressed. Change: give the plan the full width, and turn the notes into one line with a link.
 
 At least one of the three concerns the idea or the composition. If all your findings are paddings and contrast ratios, you are polishing a plan you have not questioned.
 

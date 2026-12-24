@@ -10,7 +10,7 @@ For each number, ask: compared with what, and what should I do about it? A figur
 
 ## Shape
 
-- Start from the object people think in (a bed, an invoice, a delivery) and give each one place where everything about it comes together. Three separate lists that mention the same patient make the reader do the joining.
+- Start from the object people think in (a vehicle, an order, a student) and give each one place where everything about it comes together. Three separate lists that mention the same order make the reader do the joining.
 - Use position and size for state, so that it is visible before reading. Items without news shrink, items with news grow.
 - Prefer one continuous surface with aligned columns to a mosaic of cards. Tables are good design when they are set well.
 - Fill the window sensibly. A tool in a centred 1100px column wastes the screen it was given. Check at 1280, 1440 and 1920, and at the size where it is really used. **No sideways scroll at any of them.**

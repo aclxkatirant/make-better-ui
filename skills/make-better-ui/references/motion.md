@@ -4,7 +4,7 @@ Motion explains a change. Without a change to explain, leave it out.
 
 ## Worth moving
 
-- **The mechanism itself:** the queue fills, the tide rises, the total recalculates. If the idea is a process, this is where the effort goes. One such moment per page.
+- **The mechanism itself:** the tread wears, the seats fill, the total recalculates. If the idea is a process, this is where the effort goes. One such moment per page.
 - **Cause and effect:** a row leaves the list and arrives in the other one, so people know where it went.
 - **Continuity:** the thing that was clicked becomes the thing that opens.
 - **Response:** a press is felt at once.

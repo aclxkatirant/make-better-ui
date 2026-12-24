@@ -25,9 +25,9 @@ You already have taste enough to recognise good work. What goes wrong is earlier
 
 Read the project first. Then write three lines:
 
-- **Who, where, in what state?** "Nurse, standing at a shared desk, 07:00, twenty minutes."
+- **Who, where, in what state?** "Bike mechanic, greasy hands, a customer waiting at the counter."
 - **The one job.** The question this screen answers or the action it exists for.
-- **The mechanism.** What the product actually does, as a physical verb: *holds* events until a server returns, *shortens* the months you can live on, *runs out* by evening.
+- **The mechanism.** What the product actually does, as a physical verb: a tyre *wears down* with every kilometre, a waiting list *moves up* one place, a dictionary *joins* two people who share no language.
 
 If something is unknown, choose a sensible answer and tell the user you assumed it. Do not invent facts that would be published: prices, customers, statistics, addresses, reviews. Mark those as placeholders.
 
@@ -46,8 +46,9 @@ node <skill>/scripts/deal.mjs --for app      # dashboards, tools, forms
 
 **c. Write three directions**, one per dealt hand. Each is a single sentence that starts from **the mechanism or the answer**, then says what carries it. Change a dealt constraint only when it stops people from doing the one job, and say so.
 
-> Good: "The page is a queue. Events pile up in a yellow column between the sender and your dead server, and yellow means *we are holding it* everywhere."
-> Costume: "A mailroom ledger, with paper tones, stamps and typewriter type."
+> For a service that tracks tyre wear on delivery vans.
+> Good: "The page loses its tread. Thick black grooves thin out as the kilometres rise, and black means *rubber left* everywhere."
+> Costume: "A garage workshop, with oil stains, stencil type and a clipboard."
 
 The second one describes what the page is *dressed as*. Take the nouns away and nothing is left to design with. If a direction is an old document, a paper texture or a trade's stationery, rewrite it from the mechanism.
 
@@ -119,7 +120,7 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 | Thought | What is true |
 |---|---|
 | "The brief is simple, I'll go straight to code" | Simple briefs get the reflex most reliably. Steps 1 to 3 take a page of notes. |
-| "Warm cream suits this product" | It was chosen for a bakery, a webhook service and a hospital in the same afternoon. It suits none of them in particular. |
+| "Warm cream suits this product" | It gets chosen for shops, developer tools and medical software alike. It suits none of them in particular. |
 | "The subject is historical, crafted or serious, so a serif on paper" | That is the costume. Go back to the mechanism. |
 | "I avoided every cliché, so it is good" | Avoiding is not an idea. Clean and forgettable also fails. |
 | "I'll add one more effect to make it special" | Specialness comes from pushing the one idea further, not from a second one. |

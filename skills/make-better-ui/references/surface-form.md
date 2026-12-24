@@ -7,7 +7,7 @@ The best form is short, and people always know where they are. Its beauty comes 
 - Remove every field that is not needed now. Ask for the rest later.
 - Order from easy and interesting to personal and difficult. In a booking, the exciting choice (day, time, seat) comes first and the email last.
 - One column. Two fields share a row only when they are read as one (postcode and city, month and year).
-- Turn the central choice into the design: a calendar with real availability, a floor plan, a tide curve with entry times on it. The rest of the form stays quiet.
+- Turn the central choice into the design: a calendar with real availability, a floor plan, a route with its stops. The rest of the form stays quiet.
 - Several steps: show how many there are, allow going back, never lose input. Fewer than about seven fields rarely need steps.
 
 ## Fields
@@ -27,7 +27,7 @@ The best form is short, and people always know where they are. Its beauty comes 
 
 ## The button
 
-It says what it does and what it costs: "Book 2 tickets, £28". It stays enabled. While working, it keeps its width and shows progress. Put a summary of the decision right next to it.
+It says what it does and what it costs: "Order 3 prints, €42". It stays enabled. While working, it keeps its width and shows progress. Put a summary of the decision right next to it.
 
 ## Afterwards
 
