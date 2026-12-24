@@ -1,0 +1,127 @@
+// Deals starting constraints for three design directions.
+// Models asked for "three different ideas" return to the same few. Chance does not.
+// node deal.mjs [--for page|app] [--hands 3] [--seed text]
+import { createHash, randomBytes } from 'node:crypto';
+import { parseArgs, run, SetupError } from './browser.mjs';
+import { FONTS } from './fonts.mjs';
+
+// What gets the largest area, the most work and the highest quality.
+const CARRIERS = {
+  both: [
+    'The mechanism, running. The product does its job on screen, with data people can touch or change.',
+    'One figure or one sentence, enormous. It is the answer to the question people came with.',
+    'A drawing made from the data: not a chart from a library, but a shape only this data would have.',
+    'One colour that means one thing. It appears wherever that thing is true and nowhere else.',
+    'A scale people can read across: time, distance, quantity or distance to a limit, spanning the full width.',
+    'A change of state. The whole surface looks different before and after, open and closed, safe and late.',
+  ],
+  page: [
+    'Type as the image. Letters large enough to be cropped, stacked or interlocked, and no other picture.',
+    'One object, drawn or modelled in code with real care, large enough to leave the frame.',
+    'A comparison. Two sides of the page show with and without, before and after, or theirs and yours.',
+    'Real material from the product: its actual output, message, label, receipt, code or screen, at full size.',
+  ],
+  app: [
+    'Density. Everything on one surface, ordered so well that nobody needs to open a second screen.',
+    'Position. Where something sits on the screen tells you its status before you read it.',
+    'Row weight. Items that need attention are physically bigger. The rest shrink to a line.',
+    'The next action. One thing to do now is unmistakable, and the rest of the screen supports it.',
+  ],
+};
+
+// How the ground works. None of these is "off-white with an accent".
+const GROUNDS = {
+  both: [
+    'Pure white and one ink. A single saturated colour is allowed on one kind of thing.',
+    'A mid-tone: clearly coloured, neither near-white nor near-black, with dark text on it.',
+    'Two grounds that meet at a hard edge, each side with its own meaning.',
+    'A cool, clearly tinted light ground (blue, green, violet or grey-blue), with a warm signal colour.',
+    'The ground changes with state, time or section, and the change carries information.',
+    'Two inks only, plus their overlap. No greys: lighter text is made with size and weight.',
+  ],
+  page: [
+    'One saturated colour fills the entire first screen. The rest of the page is calm.',
+    'Bands of flat colour, each section its own, from a palette that has only four members.',
+    'Dark, because this is used or experienced in the dark. If it is not, take the mid-tone instead.',
+  ],
+  app: [
+    'Neutral grey with visible steps, so panels separate by tone and need no borders.',
+    'Dark, because the room it is used in is dark or the content is bright. If not, take the cool tint instead.',
+  ],
+};
+
+const LAYOUTS = {
+  page: [
+    'Poster. One element takes at least 60% of the first screen, and everything else is small and near an edge.',
+    'Full-width diagram. The first screen is one drawing from edge to edge, with text sitting inside it.',
+    'Split at a seam that is not in the middle (about 38/62), where the two halves do different work.',
+    'Index. The page opens with a large list or table of real content that people can act on at once.',
+    'Off-axis. The main text starts at column 5 of 12. The left columns hold small facts, or nothing.',
+    'Stack of full-bleed bands, each with a different internal layout. No two in a row share a structure.',
+    'One narrow column with things that break out of it to full width at a few chosen moments.',
+    'Large grid with cells of very different sizes, separated by lines instead of gaps and cards.',
+  ],
+  app: [
+    'One continuous surface from edge to edge, divided by lines or tone. No cards.',
+    'Lanes along an axis. Time or status runs in one direction, and every item sits at its true position.',
+    'Master and detail. A dense list on one side, one item in full on the other, no page changes.',
+    'Answer first. The top 40% is one statement with its evidence. The working lists come below.',
+    'A table that is the interface: rows expand, cells are controls, the header holds the totals.',
+    'A fixed summary edge (left or bottom) that never scrolls, next to a long working area.',
+    'Uneven split, about 5 to 2, where the narrow side holds only what to do next.',
+  ],
+};
+
+const VOICES = {
+  wide: 'wide and engineered: used wide and heavy, few words per line',
+  condensed: 'condensed and loud: very large, tight leading, saves width for long words',
+  plain: 'plain grotesque: character comes from size, weight and spacing, not from the letterforms',
+  round: 'round and soft: friendly without being childish when set large and tight',
+  humanist: 'humanist sans: open, warm, readable at small sizes',
+  slab: 'slab serif: sturdy, direct, good with numbers',
+  bookish: 'sturdy text serif: used for reading, at text sizes, not as an elegant headline',
+  sharp: 'high-contrast display: only above 48px, never for text',
+  odd: 'peculiar: strong flavour, only when the idea asks for exactly this',
+};
+const FOR_APP = ['wide', 'condensed', 'plain', 'humanist', 'slab', 'round'];
+
+function random(seed) {
+  let state = createHash('sha256').update(seed).digest();
+  let at = 0;
+  return () => {
+    if (at + 4 > state.length) { state = createHash('sha256').update(state).digest(); at = 0; }
+    const value = state.readUInt32BE(at) / 2 ** 32;
+    at += 4;
+    return value;
+  };
+}
+
+run(() => {
+  const options = parseArgs(process.argv.slice(2), { for: 'value', hands: 'value', seed: 'value' });
+  const kind = options.for ?? 'page';
+  if (!['page', 'app'].includes(kind)) throw new SetupError('--for must be page or app.');
+  const hands = Number(options.hands ?? 3);
+  if (!Number.isInteger(hands) || hands < 1 || hands > 6) throw new SetupError('--hands must be a whole number from 1 to 6.');
+  const seed = options.seed ?? randomBytes(4).toString('hex');
+  const next = random(`${kind}:${seed}`);
+  const shuffled = (list) => { const copy = [...list]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; };
+
+  const carriers = shuffled([...CARRIERS.both, ...CARRIERS[kind]]);
+  const grounds = shuffled([...GROUNDS.both, ...GROUNDS[kind]]);
+  const layouts = shuffled(LAYOUTS[kind]);
+  const voices = shuffled(kind === 'app' ? FOR_APP : Object.keys(VOICES));
+
+  console.log(`Three questions stay yours: what is the mechanism, what is the one job, which direction wins.\nSeed ${seed} (repeat with --seed ${seed})`);
+  for (let i = 0; i < hands; i++) {
+    const fonts = shuffled(FONTS[voices[i]]).slice(0, 3);
+    console.log(`\nHAND ${'ABCDEF'[i]}`);
+    console.log(`  Carried by  ${carriers[i]}`);
+    console.log(`  Ground      ${grounds[i]}`);
+    console.log(`  Layout      ${layouts[i]}`);
+    console.log(`  Type voice  ${VOICES[voices[i]]}`);
+    for (const font of fonts) console.log(`              ${font.split(':')[0].replaceAll('+', ' ').padEnd(28)} family=${font}`);
+  }
+  console.log(`\nLoad fonts with https://fonts.googleapis.com/css2?family=...&family=...&display=swap, copying the family values exactly.
+Take one hand whole as a starting point for each direction. Trading parts between hands leads back to the safe middle.
+Check the text font in the real language of the page, and pick a quiet partner if the dealt voice is only for display.`);
+});
