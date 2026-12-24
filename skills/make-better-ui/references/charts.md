@@ -35,6 +35,8 @@ Hand-written SVG is fine and gives full control. If the project has a chart libr
 - Straight segments, or `monotone` curves. Free splines invent peaks that never happened.
 - Clip the plot area, not the labels. Test with a negative value, a zero and one value ten times larger.
 
+- One vertical scale. Two scales in one plot can be made to show any relation. Draw two small charts under each other instead.
+
 **Ink**
 - The data is the darkest or most saturated thing. Lines 1.5 to 2px, grid at 6 to 10% ink, no frame, no ticks.
 - One series in ink or the accent, the comparison in grey, thinner or dashed. More series: vary lightness within one hue first, then hue.
@@ -46,7 +48,8 @@ Hand-written SVG is fine and gives full control. If the project has a chart libr
 
 **Words**
 - The title is the finding: "Boarding slows after 18:00". Under it, small: what is plotted, unit, period.
-- Label lines at their end in the colour of the line. A legend only when that is impossible.
+- Label lines at their end, next to a mark in the colour of the line. The words themselves stay in ink, because most data colours are too pale for text. A legend only when that is impossible.
+- Where something changed, mark the moment it began: "since 14:20". People ask for the start before they ask for the value.
 - Mark the two or three points that matter, with value and reason. Not every point.
 - Axis labels at 11 to 13px **as shown on screen**. An SVG with a viewBox shrinks its text on a phone, to 6px and less. Draw for the real width: measure the container, redraw on resize, and use fewer labels when it is narrow.
 - Horizontal text only. Long names go on the left of horizontal bars.

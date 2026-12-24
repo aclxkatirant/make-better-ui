@@ -103,6 +103,8 @@ Then follow [critique.md](references/critique.md). Each round:
 2. **Name the three weakest things**, at least one about the design itself and not only a measured error.
 3. **Fix them, and look again.**
 
+Before the last round, go through [finish.md](references/finish.md): difficult data, every state, what floats, what the browser leaves unstyled.
+
 Do at least two rounds for a new design, and stop after four. Finish with a look, not with an edit: fill in *Last look* in `DESIGN.md` from pictures taken after the final change. All `ERRORS` from `check` are fixed before you finish.
 
 If no browser is available, say in your final message that the result has not been seen.
@@ -121,6 +123,7 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 - [ ] For tools and dashboards: is everything the request asks for visible on the first screen at its real size? Do totals, titles and charts agree when recalculated?
 - [ ] Does the tone match the words the user used?
 - [ ] Does it differ from your reflex line in ground, type **and** layout? (In quiet work the ground may be white or black. The layout and the main element may not be the reflex.)
+- [ ] Does it hold with a very long name, with one item and with none?
 - [ ] Have you opened the desktop and the phone screenshots after your last change?
 
 ## Shortcuts that lead back to the average

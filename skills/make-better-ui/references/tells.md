@@ -28,6 +28,9 @@ For each one you find in your own work: give a reason that is true only for this
 | Thin grid or graph paper in the background | fills empty space | things are positioned on it | What does it measure? |
 | Fade up on scroll, lift on hover | feels finished | something is explained by it | What change does it show? |
 | Middle dots between facts, arrows after links | compact, looks refined | one place, used consistently | Could layout separate these? |
+| Three window dots, tilted screenshot, glass panel | "this is a product" | none known | What does the product show at its best moment? |
+| One corner radius and one soft grey shadow on everything | kit defaults | all of it really is the same kind of object | Which of these things float, and which lie flat? |
+| Small lines and rings with no scale inside cards | looks like data | somebody reads the trend | Would anyone act differently without it? |
 | Everything in one container of about 1100px | safe | reading page | Which part deserves the full width? |
 
 ## The habit behind the habits

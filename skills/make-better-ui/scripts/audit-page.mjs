@@ -248,12 +248,15 @@ export function auditPage() {
   const dots = texts.filter((el) => /\S\s*·\s*\S/.test(el.innerText));
   if (dots.length > 3) ask.push({ title: `${dots.length} strings joined with middle dots. Could layout separate these facts instead?`, items: group(dots.map(label), 4) });
   const loops = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations === Infinity && a.effect.target && visible(a.effect.target));
+  const vague = [...document.querySelectorAll('a, button, input, select, [role=button]')].filter((el) => { const s = getComputedStyle(el); return s.transitionProperty === 'all' && parseFloat(s.transitionDuration) > 0; });
+  if (vague.length) look.push({ title: `transition: all on ${vague.length} control(s). Name the properties, or size and focus rings will animate too`, items: group(vague.map(label), 3) });
   if (loops.length) ask.push({ title: `${loops.length} animation(s) that never stop. Is something live there?`, items: group(loops.map((a) => label(a.effect.target)), 4) });
   const [ground] = [document.body, root].map((el) => rgba(getComputedStyle(el).backgroundColor)).filter((c) => c[3] > 0.9);
   if (ground) {
     const [h, sat, l] = hsl(ground);
     if (h > 25 && h < 65 && sat > 0.12 && l > 0.88 && l < 0.985) ask.push({ title: `Cream page background (${hex(ground)}). It is the current default for "warm" and "crafted". Why this product?`, items: [] });
     if (h > 185 && h < 260 && sat > 0.1 && l > 0.86 && l < 0.985) ask.push({ title: `Pale blue page background (${hex(ground)}). It is where designs land when they are told not to be cream. Why this product?`, items: [] });
+    if (luminance(ground) < 0.1 && !getComputedStyle(root).colorScheme.includes('dark')) look.push({ title: 'Dark page without color-scheme: dark. Scrollbars, selects and date fields stay light', items: [] });
     if (l < 0.09) ask.push({ title: `Near-black page background (${hex(ground)}). Where and when is this read, and does dark help there?`, items: [] });
   }
 

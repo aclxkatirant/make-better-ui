@@ -21,15 +21,29 @@ Freehand paths written blind look poor. Drawings with rules look intentional.
 - **Generate, do not guess.** Write a short script that places 300 hatching lines, stitches or leaves with small, seeded variation. Quantity and consistency do what skill with a pencil would do.
 - **Use few shapes at large size.** One boot that fills half the screen and leaves the frame looks better than six small ones.
 - **Silhouette first.** Fill it with one colour and look. If the object is not recognisable, details will not save it.
+- **One light.** If the drawing has volume, write the direction of the light into a comment. Every part then gets a light, a middle and a dark tone from that side. A tight shadow where the object touches the ground, a wide faint one around it. Without the tight one it floats. One flat tone per part and an even outline is what clip art looks like.
+- **Detail at three sizes:** large forms, medium parts, and a few very small marks in one or two places. Leave the rest empty.
+- **Let the frame cut it.** An object that leaves the picture on one side looks larger and closer than one centred with even margins.
 - **Same ink as the page.** Lines take the colour of the text, so the drawing belongs to the typography.
 - Clip patterns with `clipPath` or `mask`. Keep strokes constant with `vector-effect: non-scaling-stroke`.
 
 Look at each drawing on its own, large, before placing it. If it is still clumsy after two attempts, go back to type or data. A clumsy drawing costs more than a missing one.
 
+## Photographs
+
+- One leads: it fills its section, or at least 60% of it. A small rounded picture beside the text is a thumbnail.
+- Set `object-position` for the subject. The default centre cuts off heads. Choose a separate crop for the phone with `<picture>`.
+- Type goes where the picture is calm. If it has no calm area, put the words beside it. Darken only under the text, with an eased gradient, never the whole picture.
+- Pictures in a set share one light and one colour mood. The one that does not fit gets the smallest place, or goes.
+- Next to the whole, show a detail three times closer: a joint, a crust, a handle.
+
 ## Product views
 
 - Crop to the interesting part and set it at real size or larger. Shrunken full screens are unreadable, especially on phones.
 - The data tells a small true story: names that sound real for the market, times in order, one item with a problem. Sums add up.
+- Show a moment: one row is selected and the area next to it explains it. One thing is done, one is next. A screen where all rows look alike shows nothing.
+- Large enough to read: a product window takes at least 85% of its container, a phone is at least 300px wide. It may be cut by the lower edge of the section.
+- One colour marks what matters in it. Everything else is ink in three or four strengths.
 - Leave out the browser frame, the three coloured dots and the tilted perspective.
 - If it moves, it can be paused, and the still frame already explains it.
 

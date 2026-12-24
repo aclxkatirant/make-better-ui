@@ -101,6 +101,9 @@ Urgent things look urgent: a warm, strong tone for what costs money now. Calm bl
 - **Navigation when there is somewhere to go.** With one screen there is no sidebar. With several sections, a narrow list. Do not invent links to pages nobody asked for.
 - **The first line carries news.** "Two boats late, evening nearly full" is better than a greeting alone. Icons only where they help to find something again.
 - **Good day, bad day.** Try the layout with nothing wrong and with everything wrong. On a good day it should look calm and say so.
+- **One typeface, fixed sizes.** Steps of about 1.2 between sizes, in px or rem, not sizes that grow with the window. Character comes from the main element, not from a display face in the labels.
+- **Loading** shows the shape of what comes, area by area. No spinner over the whole screen.
+- **One signature move.** Controls, tables and navigation work the way people know. The subject shows in one place, and it can be named: "the round trip of each ferry is drawn as one line".
 - **First day.** With no data, each area says what will appear there and how to start it.
 
 ## 7. On a phone

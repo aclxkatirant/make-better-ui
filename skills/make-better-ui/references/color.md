@@ -57,5 +57,7 @@ Gradients are fine when they describe **light, depth or a quantity**. On resend.
 Provide it if the project has it, or people will use the thing at night. It is a second design, not an inversion:
 
 - Raised surfaces get lighter. Shadows hardly show, so separate with tone.
+- Light letters on dark look heavier. Take the weight down a little (400 to 370 with a variable font), and keep pure white for the strongest element only.
+- Set `color-scheme: dark`, or scrollbars, selects and date pickers stay white.
 - Lower the chroma of large coloured areas, and raise the lightness of coloured text.
 - The colour with the main job keeps its meaning and its rank. Look at both themes with `look.mjs --theme both`.

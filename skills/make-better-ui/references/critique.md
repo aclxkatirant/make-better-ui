@@ -52,6 +52,8 @@ Compare that with the ranking you planned. If the eye goes somewhere else, this 
 **Reflex**
 - Put your reflex line next to the screenshot. Which of ground, type and layout has crept back?
 
+When the design itself stands, do the finishing pass in [finish.md](finish.md) before the last round.
+
 ## 4. Choose three
 
 Write the three weakest things as observation, reason and change:
