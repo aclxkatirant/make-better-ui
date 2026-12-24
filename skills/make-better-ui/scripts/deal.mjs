@@ -35,7 +35,7 @@ const GROUNDS = {
     'Pure white and one ink. A single saturated colour is allowed on one kind of thing.',
     'A mid-tone: clearly coloured, neither near-white nor near-black, with dark text on it.',
     'Two grounds that meet at a hard edge, each side with its own meaning.',
-    'A cool, clearly tinted light ground (blue, green, violet or grey-blue), with a warm signal colour.',
+    'A light ground in the dealt hue, strong enough that people could name the colour from across the room.',
     'The ground changes with state, time or section, and the change carries information.',
     'Two inks only, plus their overlap. No greys: lighter text is made with size and weight.',
   ],
@@ -46,9 +46,13 @@ const GROUNDS = {
   ],
   app: [
     'Neutral grey with visible steps, so panels separate by tone and need no borders.',
-    'Dark, because the room it is used in is dark or the content is bright. If not, take the cool tint instead.',
+    'Dark, because the room it is used in is dark or the content is bright. If not, take visible grey steps instead.',
   ],
 };
+
+// Left alone, models leave cream only to settle on pale blue. So the hue is dealt as well.
+const HUES = [[5, 'rose'], [28, 'brick red'], [48, 'orange'], [68, 'ochre'], [92, 'yellow'], [118, 'lime'], [145, 'leaf green'],
+  [170, 'sea green'], [200, 'turquoise'], [255, 'blue'], [290, 'violet'], [318, 'plum'], [345, 'pink']];
 
 const LAYOUTS = {
   page: [
@@ -108,6 +112,7 @@ run(() => {
 
   const carriers = shuffled([...CARRIERS.both, ...CARRIERS[kind]]);
   const grounds = shuffled([...GROUNDS.both, ...GROUNDS[kind]]);
+  const hues = shuffled(HUES);
   const layouts = shuffled(LAYOUTS[kind]);
   const voices = shuffled(kind === 'app' ? FOR_APP : Object.keys(VOICES));
 
@@ -117,6 +122,7 @@ run(() => {
     console.log(`\nHAND ${'ABCDEF'[i]}`);
     console.log(`  Carried by  ${carriers[i]}`);
     console.log(`  Ground      ${grounds[i]}`);
+    console.log(`  Hue         around ${hues[i][0]} in OKLCH (${hues[i][1]}), for the ground, or for the main colour if the ground is white or grey`);
     console.log(`  Layout      ${layouts[i]}`);
     console.log(`  Type voice  ${VOICES[voices[i]]}`);
     for (const font of fonts) console.log(`              ${font.split(':')[0].replaceAll('+', ' ').padEnd(28)} family=${font}`);

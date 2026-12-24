@@ -8,12 +8,12 @@ Usually enough: a ground, an ink, one colour with the main job, and status colou
 
 ## Choose the ground first
 
-The ground covers most of the pixels and sets the mood before anything is read, and it is where habits are strongest. Off-white, cream and near-black are not neutral choices. They are the ones everybody makes.
+The ground covers most of the pixels and sets the mood before anything is read, and it is where habits are strongest. Off-white, cream and near-black are not neutral choices. They are the ones everybody makes. Pale blue-grey is where people go next when they are told to avoid cream, and it is the same non-decision in another colour. Navy is its dark version.
 
 Consider the whole range:
 
 - **Pure white** is crisp and lets one strong colour work hard.
-- **Tinted light grounds** in blue, green, lilac or grey-pink. Make the tint visible (chroma around 0.02 to 0.05 in OKLCH), or go back to white.
+- **Tinted light grounds** in the hue you were dealt or can justify. Make the tint strong enough to name (chroma around 0.04 to 0.09 in OKLCH), or go back to white.
 - **Mid-tones** (lightness around 0.65 to 0.85) are rarely used, memorable, and take dark text well.
 - **Saturated grounds** for a first screen or a short page. Keep long reading off them.
 - **Dark grounds** for things used in the dark or bright content such as images and maps. Dark does not mean technical.
@@ -26,10 +26,11 @@ Work in OKLCH, because equal steps look equal there.
 
 ```css
 :root {
-  --ground: oklch(0.86 0.045 235);
-  --ink:    oklch(0.24 0.045 235);   /* same hue as the ground, not grey */
-  --free:   oklch(0.80 0.165 145);   /* a seat you can take, nothing else */
-  --late:   oklch(0.50 0.19 27);     /* overdue, nothing else */
+  --hue: /* the dealt or justified hue */;
+  --ground: oklch(0.86 0.07 var(--hue));
+  --ink:    oklch(0.24 0.05 var(--hue));  /* same hue as the ground, not grey */
+  --free:   /* a seat you can take, and nothing else */;
+  --late:   /* overdue, and nothing else */;
 }
 ```
 
@@ -37,6 +38,7 @@ Work in OKLCH, because equal steps look equal there.
 - Secondary text: mix ink towards the ground until contrast is about 5:1 to 6:1, or keep full ink and use size and weight. Two text tones cover nearly everything.
 - Avoid pairing colours of equal lightness. They vibrate and vanish for colour-blind people. Compare the screenshot in greyscale.
 - Take unexpected neighbours over complementary pairs: moss and pink, brick and lilac, plum and pale lime.
+- Match the temperature to the subject. A cold page for something people want to eat, wear or cuddle works against it, however well it is built.
 - The proportions are the palette. The same three colours at 80/15/5 and at 40/40/20 are two different designs.
 
 ## Gradients

@@ -174,6 +174,7 @@ export function auditPage() {
   if (ground) {
     const [h, sat, l] = hsl(ground);
     if (h > 25 && h < 65 && sat > 0.12 && l > 0.88 && l < 0.985) ask.push({ title: `Cream page background (${hex(ground)}). It is the current default for "warm" and "crafted". Why this product?`, items: [] });
+    if (h > 185 && h < 260 && sat > 0.1 && l > 0.86 && l < 0.985) ask.push({ title: `Pale blue page background (${hex(ground)}). It is where designs land when they are told not to be cream. Why this product?`, items: [] });
     if (l < 0.09) ask.push({ title: `Near-black page background (${hex(ground)}). Where and when is this read, and does dark help there?`, items: [] });
   }
 

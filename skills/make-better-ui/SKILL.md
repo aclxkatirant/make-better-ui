@@ -44,7 +44,7 @@ node <skill>/scripts/deal.mjs --for page     # landing pages, sites, editorial
 node <skill>/scripts/deal.mjs --for app      # dashboards, tools, forms
 ```
 
-**c. Write three directions**, one per dealt hand. Each is a single sentence that starts from **the mechanism or the answer**, then says what carries it. Change a dealt constraint only when it stops people from doing the one job, and say so.
+**c. Write three directions**, one per dealt hand. Each is a single sentence that starts from **the mechanism or the answer**, then says what carries it and what is there to look at. Change a dealt constraint only when it stops people from doing the one job, and say so.
 
 > For a service that tracks tyre wear on delivery vans.
 > Good: "The page loses its tread. Thick black grooves thin out as the kilometres rise, and black means *rubber left* everywhere."
@@ -52,7 +52,7 @@ node <skill>/scripts/deal.mjs --for app      # dashboards, tools, forms
 
 The second one describes what the page is *dressed as*. Take the nouns away and nothing is left to design with. If a direction is an old document, a paper texture or a trade's stationery, rewrite it from the mechanism.
 
-**d. Choose** the direction that could belong to no other product, helps the one job most, and that you can execute well with the tools you have. Tell the user the idea in two sentences and carry on. Stop for an answer only if they asked to choose.
+**d. Choose** the direction that could belong to no other product, that a stranger would understand without reading, that helps the one job most, and that you can execute well with the tools you have. Tell the user the idea in two sentences and carry on. Stop for an answer only if they asked to choose.
 
 ## 3. Decide, in writing
 
@@ -98,7 +98,7 @@ Then follow [critique.md](references/critique.md). Each round:
 2. **Name the three weakest things**, at least one about the design itself and not only a measured error.
 3. **Fix them, and look again.**
 
-Do at least two rounds for a new design, and stop after four. All `ERRORS` from `check` are fixed before you finish.
+Do at least two rounds for a new design, and stop after four. Finish with a look, not with an edit: fill in *Last look* in `DESIGN.md` from pictures taken after the final change. All `ERRORS` from `check` are fixed before you finish.
 
 If no browser is available, say in your final message that the result has not been seen.
 
@@ -108,7 +108,7 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 
 ## Before you say it is done
 
-- [ ] Cover the logo. Is it still clear whose page this is?
+- [ ] Cover the logo and squint so that no word is readable. Is it still clear what kind of thing this is?
 - [ ] Can you point to the idea in the largest thing on the page **and** in a small one?
 - [ ] Does each colour mean something, or is it there because the page needed colour?
 - [ ] Is there one clear jump in scale, with one thing much larger than everything else?
@@ -120,6 +120,7 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 | Thought | What is true |
 |---|---|
 | "The brief is simple, I'll go straight to code" | Simple briefs get the reflex most reliably. Steps 1 to 3 take a page of notes. |
+| "Not cream, then. A pale blue feels fresh" | That is the same decision in another colour. Use the dealt hue, or say what the colour means. |
 | "Warm cream suits this product" | It gets chosen for shops, developer tools and medical software alike. It suits none of them in particular. |
 | "The subject is historical, crafted or serious, so a serif on paper" | That is the costume. Go back to the mechanism. |
 | "I avoided every cliché, so it is good" | Avoiding is not an idea. Clean and forgettable also fails. |

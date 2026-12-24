@@ -19,13 +19,14 @@ Compare that with the ranking you planned. If the eye goes somewhere else, this 
 ## 3. Ask
 
 **Idea**
-- Is the chosen idea on the first screen, large, without explanation?
+- Is the chosen idea on the first screen, large, without explanation? Estimate the share of the first screen that the carrier takes. Below about 40%, enlarge it or move it up.
+- Stranger test: without reading a word, what kind of place or tool is this?
 - Where does it stop? Find the section that could have come from any other site.
 - Is it executed boldly, or did it shrink into an illustration in a box on the right?
 
 **Composition**
 - Squint: one clear mass, or several equal ones?
-- Is there dead space nobody decided on, for example a half-empty column beside a long one?
+- Is there dead space nobody decided on, for example a half-empty column beside a long one, or a narrow container in the middle of a wide window?
 - Do two sections in a row have the same structure?
 
 **Type**
@@ -38,7 +39,7 @@ Compare that with the ranking you planned. If the eye goes somewhere else, this 
 - Do the smallest elements belong to the same physics as the biggest one?
 
 **Truth**
-- Do the numbers agree with each other and with the captions? Is anything invented that looks real?
+- Do the numbers agree with each other and with the captions? Is any word or fact said twice in a row? Is anything invented that looks real?
 
 **Phone**
 - Does the idea survive? Is the one job reachable without scrolling past decoration?
@@ -58,7 +59,7 @@ Prefer changes that remove or enlarge to changes that add. If an element resists
 
 ## 5. Look again
 
-Take new pictures and check that the three problems are gone **and** that nothing else broke. Write one line per round into `DESIGN.md`. Two rounds at least, four at most. If a page is still weak after four, the idea is the problem: go back to step 2 with another hand, and say so.
+Take new pictures and check that the three problems are gone **and** that nothing else broke. Write one line per round into `DESIGN.md`. Two rounds at least, four at most. **The last thing you do is look, not edit.** After the final change, however small, take the desktop and phone pictures again and open them, then fill in the *Last look* line. If a page is still weak after four, the idea is the problem: go back to step 2 with another hand, and say so.
 
 ## Reading check.mjs
 

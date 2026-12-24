@@ -46,6 +46,7 @@ Three directions count as different when you could tell them apart as grey boxes
 Score nothing. Ask each direction:
 
 - **Swap test.** Put a competitor's name on it. Does it still work? Then it is not finished.
+- **Stranger test.** Somebody who cannot read the language looks at the first screen for three seconds. Do they know what kind of place or tool this is? An enormous "11" could be a bus stop, a visa or a diet. If the carrier is type or a number, something else in the first screen has to come from the product's world: a drawing, the real thing, a shape that only this subject has. For places and things that people enjoy with their senses, give them something to look at that makes them want it.
 - **Job test.** Does the thing that makes it memorable also help with the one job? The best ideas are the useful part of the page, not an illustration next to it.
 - **Hands test.** Can you build it at full quality with what you have? A simple idea done perfectly beats a rich one done halfway. If it needs photographs or 3D that you cannot produce, choose another carrier.
 
@@ -60,4 +61,4 @@ Brief: a page for a service that watches SSL certificates and warns before they 
 - **A** (dealt: a scale across the full width, mid-tone ground, off-axis layout, wide type): the first screen is one line, 90 days long. Your certificates sit on it and drift towards the left edge, which is an outage. The page scrolls by days.
 - **B** (dealt: one enormous figure, two inks, poster, condensed type): "11 days" fills the screen. It is the time left on this site's own certificate, and it is real.
 - **C** (dealt: change of state, ground that changes, split at a seam): left of the seam is what your visitors see today, right is what they see the morning after expiry, the browser's full-page warning.
-- **Choice: B with its number kept honest.** It could belong to no other product, it demonstrates the service on itself, and it needs only type. The small echo: every other date on the page is written as days left, never as a calendar date.
+- **Choice: B with its number kept honest.** It could belong to no other product, it demonstrates the service on itself, and it needs only type. It passes the stranger test because the padlock and address bar of the visitor's own browser are drawn at the same enormous size around it. The small echo: every other date on the page is written as days left, never as a calendar date.

@@ -7,6 +7,7 @@ For each one you find in your own work: give a reason that is true only for this
 | Habit | Why it appears | Good reason to keep it | Otherwise ask |
 |---|---|---|---|
 | Cream or warm off-white ground | shorthand for "crafted", "human", "calm" | the product really is that colour | What would the ground be if it carried information? |
+| Pale blue-grey ground, or navy in dark mode | the way out when cream is forbidden | the hue has a meaning here | Which hue would nobody expect, and still understand? |
 | Fraunces, Playfair, Cormorant, Instrument Serif in headlines | quick character | the idea needs this voice, and you compared others | What do these letters have to do? |
 | One word of the headline in italics or another colour | makes a plain sentence look designed | the stress changes the meaning | Is the sentence strong enough on its own? |
 | Small uppercase label above each heading | looks like structure | the labels are used for navigation | Would anyone miss it? |
@@ -16,6 +17,7 @@ For each one you find in your own work: give a reason that is true only for this
 | Fake terminal or log panel | "for developers" | people will read this output daily | Is there a more direct picture of the mechanism? |
 | Near-black ground with one bright accent | "technical", "premium" | used in the dark, or bright content | When and where is this read? |
 | Purple to blue or pink gradient | old default of UI kits | the brand has it on purpose | Which one colour has the job? |
+| One enormous number and little else | an easy way to look bold | the number is the answer, and its world is on the page too | What would a stranger think is offered here? |
 | Three equal feature cards | content arrives in threes | the three are really equal | Which one matters most? |
 | Row of stat cards at the top of an app | dashboard template | each number is acted on daily | Which number answers the question? |
 | A coloured line on the left edge of a card | cheap way to show a status | it encodes something and is the only marker | Can position or size say it? |

@@ -17,7 +17,7 @@ Read this before adding or changing any screen. Update it when a decision change
 
 Every line ends with a *because* that would be false for another product.
 
-- **Ground:** <colour value>, because <...>
+- **Ground:** <colour value and the plain name of the colour>, because <...>
 - **Colours and their jobs:** <value: the one thing it means>, <value: ...>, because <...>
 - **Display type:** <family, weight, width, tracking at size>, because <...>
 - **Text type:** <family, size, line height>, because <...>
@@ -39,5 +39,6 @@ Every line ends with a *because* that would be false for another product.
 
 ## Looks
 
-- **Round 1:** eye goes to <...>, then <...>. Weakest: <1>, <2>, <3>. Changed: <...>
-- **Round 2:** <...>
+- **Round 1:** eye goes to <...>, then <...>. Carrier takes about <n>% of the first screen. A stranger would think this is <...>. Weakest: <1>, <2>, <3>. Changed: <...>
+- **Round 2:** <same line again, all parts>
+- **Last look, after the final edit:** desktop <image opened, what it showed>, phone <image opened, what it showed>

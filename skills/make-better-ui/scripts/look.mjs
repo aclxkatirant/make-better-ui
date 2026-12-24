@@ -2,11 +2,11 @@
 // node look.mjs <url|file.html> [--out dir] [--widths 1440,390] [--theme light|dark|both]
 //               [--slices] [--squint] [--click "css selector"]
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { openBrowser, parseArgs, parseWidths, run, SetupError, sleep, toUrl, viewportHeight } from './browser.mjs';
 
 const USAGE = `Usage: node look.mjs <url|file.html> [options]
-  --out dir        where to write the images (default: ./.better-ui)
+  --out dir        where to write the images (default: .better-ui next to the file, or in this folder for a URL)
   --widths a,b     viewport widths (default: 1440,390)
   --theme name     light, dark or both (default: whatever the page does)
   --slices         also cut the full page into readable pieces
@@ -17,7 +17,8 @@ run(async () => {
   const options = parseArgs(process.argv.slice(2), { out: 'value', widths: 'value', theme: 'value', slices: 'boolean', squint: 'boolean', click: 'value' });
   if (options._.length !== 1) throw new SetupError(USAGE);
   const url = toUrl(options._[0]);
-  const out = resolve(options.out ?? '.better-ui');
+  const local = !/^[a-z]+:\/\/|^data:/i.test(options._[0]);
+  const out = resolve(options.out ?? join(local ? dirname(options._[0]) : '.', '.better-ui'));
   const widths = parseWidths(options.widths ?? '1440,390');
   if (options.theme && !['light', 'dark', 'both'].includes(options.theme)) throw new SetupError('--theme must be light, dark or both.');
   const themes = options.theme === 'both' ? ['light', 'dark'] : [options.theme];
