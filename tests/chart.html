@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts with planted faults</title>
+<style>body{margin:24px;font:16px/1.5 Arial,sans-serif;background:#fff;color:#111}svg{display:block;width:600px;max-width:100%;height:auto}.box{position:relative;height:60px}.box span{position:absolute;top:10px}</style>
+</head>
+<body>
+<h1>Charts with planted faults</h1>
+
+<!-- Good: nothing in here may be reported. -->
+<svg id="good" viewBox="0 0 600 120" role="img" aria-label="A clean bar chart">
+<rect x="20" y="20" width="300" height="30" fill="#123a5a"/><text x="30" y="41" font-size="16" fill="#fff">White on a dark bar</text>
+<text x="330" y="41" font-size="16" fill="#111">Dark on the page</text>
+<text x="20" y="90" font-size="14" fill="#444">Jan</text><text x="80" y="90" font-size="14" fill="#444">Feb</text>
+</svg>
+
+<!-- Faults, one of each kind. -->
+<svg id="bad" viewBox="0 0 600 160" role="img" aria-label="A faulty chart">
+<text x="20" y="30" font-size="16" fill="#111">Collides one</text><text x="70" y="33" font-size="16" fill="#111">Collides two</text>
+<text x="560" y="60" font-size="16" fill="#111">Cut at the edge</text>
+<text x="20" y="90" font-size="16" fill="#c4c4c4">Too pale</text>
+<rect x="200" y="70" width="200" height="30" fill="#f2b632"/><text x="210" y="91" font-size="16" fill="#fff">White on yellow</text>
+<text x="20" y="130" font-size="7" fill="#111">Too small to read</text>
+</svg>
+
+<div class="box"><span style="left:0">HTML label one</span><span style="left:60px">HTML label two</span></div>
+<p style="width:60px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">A name nobody can read any more</p>
+</body>
+</html>

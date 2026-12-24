@@ -71,6 +71,71 @@ export function auditPage() {
   if (low.length) errors.push({ title: `Low text contrast (${low.length})`, items: group(low.sort((a, b) => a.ratio - b.ratio).map((l) => l.text), 8) });
   if (unknown.length) look.push({ title: `Text over an image or gradient, contrast not measured (${unknown.length}): check it in the screenshot`, items: group(unknown, 4) });
 
+  // Text inside SVG charts: colour behind it, size as shown, and the edge of the drawing.
+  const chartTexts = shown.filter((el) => el.tagName === 'text' && el.textContent.trim() && !el.closest('defs'));
+  const chartLow = [], chartTiny = [], chartCut = [];
+  for (const el of chartTexts) {
+    const style = getComputedStyle(el), svg = el.ownerSVGElement, box = el.getBoundingClientRect(), matrix = el.getScreenCTM();
+    if (!matrix) continue;
+    const size = px(style.fontSize) * Math.hypot(matrix.a, matrix.b);
+    if (size < 11) chartTiny.push(`${Math.round(size * 10) / 10}px ${label(el)}`);
+    let outer = svg; while (outer.ownerSVGElement) outer = outer.ownerSVGElement;
+    const frame = outer.getBoundingClientRect();
+    if (getComputedStyle(outer).overflowX !== 'visible' && (box.right > frame.right + 2 || box.left < frame.left - 2 || box.bottom > frame.bottom + box.height * 0.35 || box.top < frame.top - box.height * 0.35)) chartCut.push(label(el));
+    // The last opaque shape drawn before the text and under its middle, otherwise the page behind the drawing.
+    let back = null, known = !style.fill.startsWith('url');
+    for (const shape of outer.querySelectorAll('rect,circle,ellipse,path,polygon')) {
+      if (!(shape.compareDocumentPosition(el) & 4) || shape.closest('defs,clipPath,mask,pattern')) continue;
+      const s = getComputedStyle(shape), m = shape.getScreenCTM();
+      if (s.fill === 'none' || !m || Number(s.opacity) * Number(s.fillOpacity) < 0.05) continue;
+      const point = new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(m.inverse());
+      if (!shape.isPointInFill(point)) continue;
+      if (s.fill.startsWith('url')) { known = false; continue; }
+      const c = rgba(s.fill), layer = [c[0], c[1], c[2], c[3] * Number(s.opacity) * Number(s.fillOpacity)];
+      if (layer[3] > 0.98) { back = layer; known = !style.fill.startsWith('url'); }
+      else if (back) back = over(layer, back);
+      else known = false;
+    }
+    if (!known) continue;
+    if (!back) {
+      const layers = [];
+      for (const p of parents(outer)) { const s = getComputedStyle(p); if (s.backgroundImage !== 'none') { known = false; break; } const c = rgba(s.backgroundColor); if (c[3] > 0) layers.push(c); if (c[3] >= 0.999) break; }
+      if (!known) continue;
+      back = layers.reverse().reduce((under, c) => over(c, under), [255, 255, 255, 1]);
+    }
+    const c = rgba(style.fill), opacity = Number(style.fillOpacity) * parents(el).reduce((o, p) => o * Number(getComputedStyle(p).opacity), 1);
+    const front = over([c[0], c[1], c[2], c[3] * opacity], back), ratio = contrast(front, back), needed = size >= 24 ? 3 : 4.5;
+    if (ratio < needed - 0.02) chartLow.push({ ratio, text: `${ratio.toFixed(2)}:1, needs ${needed}:1, ${hex(front)} on ${hex(back)}, ${Math.round(size)}px ${label(el)}` });
+  }
+  if (chartLow.length) errors.push({ title: `Low contrast in chart text (${chartLow.length})`, items: group(chartLow.sort((a, b) => a.ratio - b.ratio).map((l) => l.text), 8) });
+  if (chartCut.length) errors.push({ title: `Chart text cut off at the edge of its drawing (${chartCut.length})`, items: group(chartCut) });
+  if (chartTiny.length) look.push({ title: `Chart text shown under 11px (${chartTiny.length})`, items: group(chartTiny, 4) });
+  const pictures = shown.filter((el) => el.tagName === 'CANVAS' && el.getBoundingClientRect().width > 120);
+  if (pictures.length) look.push({ title: `${pictures.length} canvas drawing(s): text in them was not measured, check it in the screenshot`, items: [] });
+
+  // Different texts printed over each other. The line box is taller than the letters, so it is trimmed first.
+  const floating = (el) => parents(el).some((p) => ['fixed', 'sticky'].includes(getComputedStyle(p).position));
+  // What is left of a line of text after every box around it has cut its part off.
+  const uncut = (el, r) => parents(el).reduce((v, p) => {
+    const s = getComputedStyle(p); if (s.overflowX === 'visible' && s.overflowY === 'visible') return v;
+    const box = p.getBoundingClientRect();
+    return { left: Math.max(v.left, box.left), right: Math.min(v.right, box.right), top: Math.max(v.top, box.top), bottom: Math.min(v.bottom, box.bottom) };
+  }, { left: r.left, right: r.right, top: r.top + r.height * 0.24, bottom: r.bottom - r.height * 0.24 });
+  const printed = [...texts, ...chartTexts].slice(0, 1200).filter((el) => !floating(el)).flatMap((el) => {
+    const range = document.createRange();
+    const nodes = el.tagName === 'text' ? [el] : [...el.childNodes].filter((n) => n.nodeType === 3 && n.data.trim());
+    return nodes.flatMap((n) => { range.selectNodeContents(n); return [...range.getClientRects()]; }).map((r) => ({ el, ...uncut(el, r) })).filter((r) => r.right - r.left > 3 && r.bottom - r.top > 3);
+  }).sort((a, b) => a.top - b.top);
+  const collisions = new Map();
+  printed.forEach((a, i) => {
+    for (let j = i + 1; j < printed.length && printed[j].top < a.bottom; j++) {
+      const b = printed[j];
+      if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - b.top > 2) collisions.set(`${label(a.el)} and ${label(b.el)}`, true);
+    }
+  });
+  if (collisions.size) look.push({ title: `Texts printed over each other (${collisions.size})`, items: group([...collisions.keys()], 6) });
+
   // Sideways overflow.
   const root = document.documentElement;
   if (root.scrollWidth > innerWidth + 1) {
@@ -86,6 +151,9 @@ export function auditPage() {
     return el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 4;
   });
   if (cut.length) look.push({ title: `Text may be cut off by its box (${cut.length})`, items: group(cut.map(label)) });
+
+  const stumps = texts.filter((el) => getComputedStyle(el).textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth * 1.5);
+  if (stumps.length) look.push({ title: `More than a third of the text is hidden behind an ellipsis (${stumps.length})`, items: group(stumps.map(label), 4) });
 
   // Names and structure.
   const named = (el) => (el.getAttribute('aria-label') || el.getAttribute('title') || el.textContent.trim() || el.value
