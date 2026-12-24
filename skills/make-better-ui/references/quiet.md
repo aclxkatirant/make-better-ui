@@ -1,6 +1,6 @@
 # Quiet designs
 
-Some of the best interfaces hardly raise their voice: resend.com, vercel.com, cloudflare.com. Quiet is not the same as plain. In a loud design the idea is carried by one big gesture. In a quiet one it is carried by **hundreds of small decisions that all agree**, so every default you leave in place is visible.
+Some of the best interfaces hardly raise their voice: resend.com, vercel.com, cloudflare.com, apple.com. What each of them does is in [studies.md](studies.md). Quiet is not the same as plain. In a loud design the idea is carried by one big gesture. In a quiet one it is carried by **hundreds of small decisions that all agree**, so every default you leave in place is visible.
 
 ## When to go quiet
 
@@ -38,7 +38,7 @@ Neutral means chroma from 0 to 0.006. Above that it reads as cream or as blue, a
 
 **6. Exact spacing.** Every distance is a multiple of 4. Inside a group 4 to 12, between groups 24 to 40, between sections 96 to 160 on pages and 32 to 48 in tools. Uneven gaps are the first thing people feel, long before they can name it.
 
-**7. Finish the parts nobody asks for.** Hover, pressed, focus, selected, disabled, loading, empty. A tooltip that appears at once and leaves softly. Icons from one set, one stroke width, optically centred. Tabular figures. In a loud page these are details. Here they are the design.
+**7. Finish the parts nobody asks for.** Hover, pressed, focus, selected, disabled, loading, empty. A tooltip that appears at once and leaves softly. Icons from one set, one stroke width, optically centred. Radii by role, and a shape inside another uses the outer radius minus the gap. Tabular figures. In a loud page these are details. Here they are the design.
 
 ## Black grounds
 

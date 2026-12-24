@@ -47,6 +47,34 @@ Values were read from the published style sheets in December 2026. The sites wer
 
 **Lesson.** For a dashboard, name the layers by role and keep the steps small. Then the data can be the strongest thing on the screen.
 
+## apple.com: one product, one sentence
+
+**Idea.** The product is the page. Words only introduce it.
+
+**How it is carried**
+- Every product gets the same three parts and nothing else: its name, one short sentence, two links (one to learn, one to buy). The repetition is strict, so all the variety comes from the pictures.
+- Reading text is 17px, not 16. Ink is `rgb(29,29,31)`, not black. The second surface is `#f5f5f7`, one small step away from white.
+- Weights are almost only 400 and 600.
+- Tracking and line height belong to each size, and do not follow a simple line: 12px -1%, 14px -1.6%, 17px -2.2%, 21px +1.1%, 28px +0.7%, 40px 0, 56px -0.5%. Line height falls from about 1.47 for reading to 1.07 at 56px. The jump between 17 and 21 is where the text cut of the typeface changes to the display cut.
+- One blue for everything that can be pressed, and a lighter version of it on dark.
+- The navigation bar blurs what is behind it and raises its saturation (`saturate(180%) blur(20px)`), so colours glow through instead of turning grey.
+
+**Lesson.** Decide the form of a repeated element once, then never make an exception. Without outstanding pictures this approach is only large text on white, so do not choose it if you cannot show the thing itself.
+
+## anticheat.ac: a name taken seriously
+
+**Idea.** A tool called Ocean that dives for evidence other people have buried.
+
+**How it is carried**
+- The metaphor sits in the verbs (dives, buries, surfaces) and in the names of movements, not in pictures of fish.
+- The product is shown as one real case: the same PIN runs through three steps, from being created, to the scan, to the verdict. The visitor follows one thing instead of reading three features.
+- The result has three words, *legit*, *suspicious* and *cheating*, and the colours belong to them.
+- Dark theme on neutral steps: 3.9% for fields, 5.5% for the surface, 7.8% raised, 10.2% for edges. One blue accent.
+- Radii have roles instead of sizes: check 5px, tag and control 8px, box 12px, card 16px, shell 20px. A shape inside a control uses the outer radius minus the gap of 3px, so that the curves run parallel.
+- Status colours exist twice. On dark they are much lighter (success goes from 29% to 58% lightness), instead of one value for both.
+
+**Lesson.** Follow a single real item through the whole process. It explains more than a list of features, and it gives the page a thread.
+
 ## netflix.com: the interface steps back
 
 **Idea.** A dark cinema. The films are the only colour.

@@ -15,6 +15,7 @@ It answers three things: what is this, is it for me, what can I do now. The stro
 
 Write the visitor's questions in the order in which they arise, and give each one section. Typical for a product: What happens exactly? What happens when it goes wrong? What do I have to change? What does it cost? Whom do I trust here? Delete sections nobody asked for: "Our features", "Why choose us", logos you do not have.
 
+- **Follow one real item** if the product is a process. Take one order, one file or one case and show the same one at every step, with the same name and number. It explains more than three features side by side.
 - Every section shows its point in the form that suits it: a comparison is drawn to scale, steps are numbered, code can be copied, a promise is demonstrated.
 - Neighbouring sections differ in structure and density.
 - Doubts are answered plainly and with specifics. "What happens to my data if you shut down?" is a better section than a testimonial.
