@@ -8,6 +8,8 @@ Some of the best interfaces hardly raise their voice: resend.com, vercel.com, cl
 - Dashboards, admin panels, developer tools, settings, anything open for hours.
 - The content brings the colour: films, photographs, maps, people's own work.
 
+Quiet is also not cold. If the screen could be a tax form, it lacks one moment of generosity: a large drawing, a title with room around it, one deep area, a picture of the real thing.
+
 Quiet still needs an idea, a mechanism and one thing that belongs to no other product. It appears smaller: in how a state is drawn, in what the one accent means, in one detail people notice on the third visit.
 
 ## The recipe
@@ -22,15 +24,17 @@ Work through all seven. Leaving out half of them is what makes a page look unfin
 | raised | panel, row under the pointer | 0.98 | +0.03 to 0.04 |
 | line | hairlines | ink at 8 to 10% | white at 10 to 14% |
 | faint | placeholder, disabled, axis lines | 0.70 | 0.45 |
-| second | labels, captions (at least 4.5:1) | 0.50 | 0.68 |
+| second | labels, captions (at least 5.5:1) | 0.45 | 0.74 |
 | ink | text | 0.20 | 0.93 |
 | strong | the one figure or headline | 0.13 | 1.00 |
+
+Dim small text is the most frequent complaint about quiet designs. If you hesitate between two greys, take the stronger one. Nothing people have to read is under 13px.
 
 Neutral means chroma from 0 to 0.006. Above that it reads as cream or as blue, and becomes a decision that needs a reason.
 
 **2. Hierarchy from grey, not from size.** Two or three sizes, and the ladder does the rest. Label in *second*, value in *strong*, same size, is often enough. Weights 400 and 500, seldom 600. Bold shouts here.
 
-**3. At most one accent, on less than 3% of the pixels.** It has one meaning. The primary button may simply be ink on ground, which leaves the accent free for what is live, chosen or wrong.
+**3. At most one accent, on less than 3% of the pixels.** It has one meaning. (In a dashboard the data itself may use the accent's family from pale to deep. The limit is for everything around the data.) The primary button may simply be ink on ground, which leaves the accent free for what is live, chosen or wrong.
 
 **4. Lines instead of boxes.** One-pixel lines made from transparent ink, so that they sit right on every surface. They run the full width and meet at real corners. A box around everything cancels itself out.
 

@@ -32,6 +32,8 @@ Compare that with the ranking you planned. If the eye goes somewhere else, this 
 
 **Type**
 - Is the headline one of the worn-out patterns in [writing.md](writing.md)?
+- Can you read the smallest text in the screenshot at normal size without effort? If not, it is too small or too pale.
+- Would somebody hang this up, or only file it? If only file it, name the one area that deserves more size, weight or care.
 - Is there one real jump in scale? Are headline breaks where the sense breaks? Any single word alone on a line?
 - Any accidental size, or text too small for the distance?
 

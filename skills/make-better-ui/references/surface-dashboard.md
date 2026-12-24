@@ -59,7 +59,19 @@ Boarded today                 label, 13px, second grey
 - Round for the decision: 1.28 M on the overview, exact on pointing.
 - Values that update in place do not make the layout jump: fixed width, tabular figures, no count-up animation.
 
-## 5. Details that make it feel designed
+## 5. Beautiful, not only correct
+
+In blind tests, dashboards made with the rules above were judged more useful and less beautiful: grey, small and cold. Correct is the floor. Do all five of these.
+
+- **Readable without leaning in.** Base text 14 or 15px, secondary text never under 13px, with at least 5.5:1. If it does not fit, show fewer things: ten rows that matter and "28 more, all normal" instead of 38 equal ones. Items without news become one line together, or a dense strip of marks.
+- **One area with presence.** The main element gets about half the surface, large type for its title (24 to 40px) and the best drawing on the screen. It may stand on its own ground, darker or tinted, while everything else stays plain. Squint: one thing has to stand out in weight, not ten things in equal grey.
+- **Warmth from the subject.** A quiet dashboard may still have a colour family: a pale tint for what is selected, the full tone for data, a deep one for ink. Take the hue from the brand or from the thing itself. Goods that people buy with their eyes are shown: a small picture, a swatch of the real fabric or paint, a drawn silhouette.
+- **The shape of time.** Where something is live or daily, show the course of the day or period, not only the state right now. A line across a wide area gives a dashboard its landscape.
+- **Two textures.** Alternate dense areas (tables) with open ones (a figure with space around it, a large drawing). Uniform density is what makes a tool look like a spreadsheet.
+
+Urgent things look urgent: a warm, strong tone for what costs money now. Calm blue for a loss is a wrong signal. If a mark flags some rows, the rule is written next to it, and every row that meets the rule has the mark.
+
+## 6. Details that make it feel designed
 
 - **Freshness.** One place says when the data was last updated, and changes when it is stale. "Live" is claimed only when it is.
 - **Period control** next to the title it affects, with the actual dates written out. Comparison is on by default.
@@ -70,11 +82,11 @@ Boarded today                 label, 13px, second grey
 - **Good day, bad day.** Try the layout with nothing wrong and with everything wrong. On a good day it should look calm and say so.
 - **First day.** With no data, each area says what will appear there and how to start it.
 
-## 6. On a phone
+## 7. On a phone
 
 Not the same screen, narrower. The main element becomes simpler or turns by 90 degrees, then come the things that need action, then the figures as a list. Tables become rows with two lines. Wide charts show a shorter period instead of smaller type.
 
-## 7. Check the arithmetic
+## 8. Check the arithmetic
 
 Sample data has to survive a careful reader. Before you finish, verify with a script and not by eye:
 

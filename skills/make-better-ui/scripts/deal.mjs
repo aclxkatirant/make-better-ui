@@ -77,6 +77,15 @@ const QUIET_GROUNDS = [
   'Neutral mid-grey, around L 0.92, with white for the one thing being worked on.',
 ];
 
+// Quiet designs tend to come out grey and cold. Each hand gets one place for warmth or weight.
+const PRESENCE = [
+  'The main element stands on its own deep ground, close to black in the dealt hue. Everything else is light.',
+  'A title sentence at 32 to 44px with a lot of room around it. All other type stays small.',
+  'The dealt hue as a family: a pale tint for the selected area, the full tone for data, a very deep one for text.',
+  'The things themselves in small: pictures, swatches or drawn silhouettes in the rows and marks.',
+  'One drawing with far more care than it needs: fine lines, exact joins, large enough to look at for its own sake.',
+];
+
 // Left alone, models leave cream only to settle on pale blue. So the hue is dealt as well.
 const HUES = [[5, 'rose'], [28, 'brick red'], [48, 'orange'], [68, 'ochre'], [92, 'yellow'], [118, 'lime'], [145, 'leaf green'],
   [170, 'sea green'], [200, 'turquoise'], [255, 'blue'], [290, 'violet'], [318, 'plum'], [345, 'pink']];
@@ -167,6 +176,7 @@ run(() => {
   const carriers = shuffled(dashboard ? DASHBOARD_CARRIERS : [...CARRIERS.both, ...CARRIERS[kind]]);
   const grounds = shuffled(quiet ? QUIET_GROUNDS : [...GROUNDS.both, ...GROUNDS[dashboard ? 'app' : kind]]);
   const hues = shuffled(HUES);
+  const presence = shuffled(PRESENCE);
   const layouts = shuffled(LAYOUTS[kind]);
   const voices = quiet ? shuffled(FOR_QUIET).concat(shuffled(FOR_QUIET), shuffled(FOR_QUIET)) : shuffled(kind === 'page' ? Object.keys(VOICES) : FOR_APP);
 
@@ -177,7 +187,8 @@ run(() => {
     console.log(`\nHAND ${'ABCDEF'[i]}`);
     console.log(`  Carried by  ${carriers[i]}`);
     console.log(`  Ground      ${grounds[i]}`);
-    console.log(`  Hue         around ${hues[i][0]} in OKLCH (${hues[i][1]}), ${quiet ? 'for the one accent only, on less than 3% of the screen. The ground stays neutral' : 'for the ground, or for the main colour if the ground is white or grey'}`);
+    console.log(`  Hue         around ${hues[i][0]} in OKLCH (${hues[i][1]}), ${quiet ? dashboard ? 'for the data and the one accent, from pale to deep. The ground stays neutral' : 'for the one accent only, on less than 3% of the screen. The ground stays neutral' : 'for the ground, or for the main colour if the ground is white or grey'}`);
+    if (quiet) console.log(`  Presence    ${presence[i % presence.length]}`);
     console.log(`  Layout      ${layouts[i]}`);
     console.log(`  Type voice  ${VOICES[voices[i]]}`);
     for (const font of fonts) console.log(`              ${font.split(':')[0].replaceAll('+', ' ').padEnd(28)} family=${font}`);
