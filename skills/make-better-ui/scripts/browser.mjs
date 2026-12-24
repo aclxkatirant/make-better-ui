@@ -1,6 +1,6 @@
 // Drives an installed Chrome, Edge or Chromium over the DevTools protocol.
 // No npm packages. Needs Node 22+ for the built-in WebSocket.
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -37,6 +37,9 @@ export function toUrl(target) {
 }
 
 export const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
+
+// For races only. Unlike sleep, it does not keep Node running after the work is done.
+const timeLimit = (ms) => new Promise((done) => setTimeout(done, ms).unref());
 
 export async function openBrowser() {
   if (typeof WebSocket === 'undefined') {
@@ -117,7 +120,7 @@ export async function openBrowser() {
           const loaded = new Promise((done) => waiting.set('Page.loadEventFired', done));
           const { errorText } = await cdp('Page.navigate', { url });
           if (errorText) throw new SetupError(`Could not open ${url}: ${errorText}`);
-          await Promise.race([loaded, sleep(20000)]);
+          await Promise.race([loaded, timeLimit(20000)]);
           await evaluate('Promise.race([document.fonts.ready.then(() => 1), new Promise(r => setTimeout(r, 5000))])');
           // Walk down the page so lazy images and scroll reveals have fired, then return to the top.
           await evaluate(`(async () => {
@@ -138,8 +141,16 @@ export async function openBrowser() {
       child.removeAllListeners('exit');
       const exited = new Promise((done) => child.once('exit', done));
       await send('Browser.close').catch(() => {});
-      await Promise.race([exited, sleep(3000)]);
-      child.kill();
+      await Promise.race([exited, timeLimit(1000)]);
+      if (child.exitCode === null) {
+        // On Windows, kill() ends only the main process and leaves its helpers behind.
+        if (process.platform === 'win32') spawnSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+        else child.kill('SIGKILL');
+      }
+      // A helper that is slow to leave must not keep Node waiting on its pipe.
+      child.stderr.destroy();
+      child.unref();
+      socket.close();
       try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* the OS clears its temp folder */ }
     },
   };
