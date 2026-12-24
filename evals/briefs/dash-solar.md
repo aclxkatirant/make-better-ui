@@ -1,0 +1,1 @@
+Build the monitoring dashboard for a company that runs 38 small solar parks. Operators keep it open all day on a desktop screen. They need live output against what the weather should allow, which parks underperform and since when, open faults with their cost in lost energy, and which crew is on the way.

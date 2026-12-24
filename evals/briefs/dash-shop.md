@@ -1,0 +1,1 @@
+Bana küçük bir online mağaza için yönetim paneli tasarla. Ev tekstili satıyoruz, üç kişiyiz. Bugünkü satışlar, bekleyen siparişler, en çok satan ürünler, biten stoklar, iadeler ve reklam harcaması görünsün. Güzel ve profesyonel dursun.
