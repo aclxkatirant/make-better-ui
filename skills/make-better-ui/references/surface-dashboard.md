@@ -82,5 +82,6 @@ Sample data has to survive a careful reader. Before you finish, verify with a sc
 - The figure in the title equals the last point of its chart and the sum of its table.
 - Comparisons are correct in value and in direction.
 - The number of items in a list matches the count next to it.
+- Areas do not contradict each other. Take each item that appears twice and read both places: a boat that broke down yesterday cannot have carried people this morning.
 
 Generate the sample data in one place and compute everything shown from it. Hand-typed totals go wrong.
