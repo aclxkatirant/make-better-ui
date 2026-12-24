@@ -1,0 +1,1 @@
+Build a landing page for a service that watches websites for small web agencies and tells them when a client's site goes down, before the client calls. It should look clean and professional. We like how resend.com and vercel.com feel, but we do not want a copy of them.

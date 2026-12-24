@@ -7,6 +7,7 @@ Read this before adding or changing any screen. Update it when a decision change
 - **People and moment:** <who, where, in what state>
 - **The one job:** <the question answered or the action taken>
 - **The mechanism:** <what the product does, as a physical verb>
+- **Tone:** <quiet or bold>, because the user said <their words, or their reference>
 - **Reflex, set aside:** <the design that came first: ground, type, layout, accent>
 - **Directions considered:** <A in one line> / <B in one line> / <C in one line>
 - **Chosen idea:** <one sentence that starts from the mechanism or the answer>

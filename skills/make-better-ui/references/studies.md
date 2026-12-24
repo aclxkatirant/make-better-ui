@@ -33,6 +33,44 @@ Values were read from the published style sheets in December 2026. The sites wer
 
 **Lesson.** No single decision here is spectacular. The character comes from the number of decisions that were made and not left at their default. If your idea is quiet, the craft has to be this fine.
 
+## cloudflare.com: a system you can work in
+
+**Idea.** One network, one set of parts. The marketing site and the control panel share their foundations.
+
+**How it is carried**
+- Working text is small and exact: 12, 13, 14 and 16px, with 14px as the base. "Semibold" is set to 500, so emphasis stays calm.
+- Surfaces are named by role: canvas, base, elevated, recessed, overlay, line, hairline. Steps between them are tiny, about 1 to 4% of lightness, with no chroma.
+- Every colour is defined as a pair for light and dark in one place.
+- One orange (`#ff5e1f`) for the brand. As text on white it becomes a darker `#bf4c14`, because the bright one could not be read.
+- Status tints are transparent, and tuned separately for each hue.
+- Marketing headings stay moderate, between 2 and 2.75rem at their base size.
+
+**Lesson.** For a dashboard, name the layers by role and keep the steps small. Then the data can be the strongest thing on the screen.
+
+## netflix.com: the interface steps back
+
+**Idea.** A dark cinema. The films are the only colour.
+
+**How it is carried**
+- Black and dark greys (`rgb(35,35,35)`, `rgb(65,65,65)`) for everything the company adds itself.
+- Pictures sink into the ground through gradients with a dozen eased stops, so no edge is visible.
+- The top ten list uses its rank numbers as large graphic shapes: data as decoration.
+- One question, one field, one button in the first screen.
+
+**Lesson.** If the content is strong, spend the design on getting out of its way. If there is no strong content, this approach leaves an empty black page.
+
+## katirant.live: a person in one light
+
+**Idea.** A personal page as a dark room with one light on the person.
+
+**How it is carried**
+- Pure black and not one hue. Seven or eight greys do all the work: `#fff` for the name, `#ededed` for text, `#a3a3a3` for the role, `#737373` for the description, `#3f3f3f` for the footer.
+- The only glow is a wide, faint one behind the portrait. Cards are almost invisible (`#070707` on `#000`, line `#1a1a1a`) and get lighter when pointed at.
+- Logos in other people's colours are turned grey until the pointer reaches them, so nothing competes with the name.
+- The name is set at up to 60px with -4% tracking. Everything else stays between 13 and 22px, apart from two section titles.
+
+**Lesson.** Rank can be expressed by brightness alone. It works because there is very little on the page, and because no exception was allowed. (Its darkest greys fall below 4.5:1, so take the method and raise the values for text that people need.)
+
 ## claude.ai: one calm task
 
 Observation only. The site could not be measured.

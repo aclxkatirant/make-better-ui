@@ -1,6 +1,6 @@
 ---
 name: make-better-ui
-description: Use when designing, building, restyling or improving any user interface - landing page, website, dashboard, web app screen, form, component - and when a UI looks generic, templated, AI-generated, bland, "slop", or the user asks for something beautiful, distinctive, polished or professionally designed. Works with any web stack (HTML, CSS, Tailwind, React, Vue, Svelte).
+description: Use when designing, building, restyling or improving any user interface - landing page, website, dashboard, admin panel, analytics, chart, web app screen, form, component - and when a UI looks generic, templated, AI-generated, bland, "slop", or the user asks for something beautiful, distinctive, polished or professionally designed. Works with any web stack (HTML, CSS, Tailwind, React, Vue, Svelte).
 license: MIT
 ---
 
@@ -40,9 +40,12 @@ Read [direction.md](references/direction.md) now. In short:
 **b. Deal.** Run this. It gives you starting constraints from outside your own habits, and takes two of the usual solutions off the table:
 
 ```bash
-node <skill>/scripts/deal.mjs --for page     # landing pages, sites, editorial
-node <skill>/scripts/deal.mjs --for app      # dashboards, tools, forms
+node <skill>/scripts/deal.mjs --for page        # landing pages, sites, editorial
+node <skill>/scripts/deal.mjs --for app         # tools, forms, working screens
+node <skill>/scripts/deal.mjs --for dashboard   # overviews, monitoring, analytics, admin panels
 ```
+
+**Tone** comes from the request. Add `--tone quiet` when the user says clean, minimal, simple, professional, elegant, *sade* or *profesyonel*, or names a restrained site as a reference. Dashboards are quiet unless the user wants otherwise. Quiet work follows [quiet.md](references/quiet.md): neutral ground, one small accent, character from precision. A loud answer to a request for something professional is a wrong answer, however original it is.
 
 **c. Write three directions**, one per dealt hand. Each is a single sentence that starts from **the mechanism or the answer**, then says what carries it and what is there to look at. Change a dealt constraint only when it stops people from doing the one job, and say so.
 
@@ -67,10 +70,12 @@ Read the guides for the decisions you are making:
 | Layout, hierarchy, scale, spacing | [composition.md](references/composition.md) |
 | Borders, shadows, corners, icons, component states | [material.md](references/material.md) |
 | What to show when you have no photographs | [imagery.md](references/imagery.md) |
+| Charts, sparklines, data tables | [charts.md](references/charts.md) |
+| A restrained, clean or professional look | [quiet.md](references/quiet.md) |
 | Animation and interaction feedback | [motion.md](references/motion.md) |
 | Headlines, labels, sample data, languages | [writing.md](references/writing.md) |
 
-And the one for your surface: [landing](references/surface-landing.md), [app or dashboard](references/surface-app.md), [form or flow](references/surface-form.md). For any page people open on a phone, also [mobile](references/surface-mobile.md).
+And the one for your surface: [landing](references/surface-landing.md), [dashboard](references/surface-dashboard.md), [app or tool](references/surface-app.md), [form or flow](references/surface-form.md). For any page people open on a phone, also [mobile](references/surface-mobile.md).
 
 For a new design, typography, color and composition are the minimum.
 
@@ -111,10 +116,11 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 - [ ] Cover the logo and squint so that no word is readable. Is it still clear what kind of thing this is?
 - [ ] Can you point to the idea in the largest thing on the page **and** in a small one?
 - [ ] Does each colour mean something, or is it there because the page needed colour?
-- [ ] Is there one clear jump in scale, with one thing much larger than everything else?
+- [ ] Is there one clear jump in scale, with one thing much larger than everything else? (In quiet work: one thing clearly brighter or darker than the rest.)
 - [ ] Does the main headline avoid the shape "X is down. Your Y isn't" and the other patterns in writing.md?
-- [ ] For tools: are all the things the request asks for visible on the first screen at its real size?
-- [ ] Does it differ from your reflex line in ground, type **and** layout?
+- [ ] For tools and dashboards: is everything the request asks for visible on the first screen at its real size? Do totals, titles and charts agree when recalculated?
+- [ ] Does the tone match the words the user used?
+- [ ] Does it differ from your reflex line in ground, type **and** layout? (In quiet work the ground may be white or black. The layout and the main element may not be the reflex.)
 - [ ] Have you opened the desktop and the phone screenshots after your last change?
 
 ## Shortcuts that lead back to the average
@@ -128,4 +134,5 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 | "I avoided every cliché, so it is good" | Avoiding is not an idea. Clean and forgettable also fails. |
 | "I'll add one more effect to make it special" | Specialness comes from pushing the one idea further, not from a second one. |
 | "The user already has a gradient, so it is their brand" | See the brand test in redesign.md. |
+| "Four stat cards, a chart and a table: that is what a dashboard is" | That is what a component library is. Start from the questions in surface-dashboard.md. |
 | "I checked the code carefully" | Look at the picture. |

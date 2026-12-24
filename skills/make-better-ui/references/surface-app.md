@@ -1,4 +1,6 @@
-# Apps and dashboards
+# Apps and tools
+
+For a dashboard, read [surface-dashboard.md](surface-dashboard.md) as well.
 
 These are used every day by people with work to do. Beauty here is speed of understanding. It should still be recognisable from across the room.
 
@@ -34,7 +36,7 @@ The idea may still have a strong ground or a strong structure. Neutral refers to
 
 - Often a sentence, a single bar or a figure with its change is clearer than a chart.
 - One question per chart, with the finding as its title and labels at the lines.
-- See the section on data drawings in [imagery.md](imagery.md).
+- Read [charts.md](charts.md) before drawing one.
 
 ## Behaviour
 

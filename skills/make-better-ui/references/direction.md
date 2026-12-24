@@ -37,7 +37,7 @@ If two of them get the answer "whatever looks good", the sentence is a mood. Rew
 
 ## Using the deal
 
-`deal.mjs` gives each direction a carrier, a ground, a layout and a type voice you did not choose. Work with the friction: ask "what would this product be if it *had* to be carried by one enormous sentence?" before deciding that it cannot be. A constraint is replaced only when it blocks the one job, for example a dark poster for something read outdoors in sunlight.
+`deal.mjs` gives each direction a carrier, a ground, a layout and a type voice you did not choose. With `--tone quiet` the grounds are neutral and the hue is only an accent. Work with the friction: ask "what would this product be if it *had* to be carried by one enormous sentence?" before deciding that it cannot be. A constraint is replaced only when it blocks the one job, for example a dark poster for something read outdoors in sunlight.
 
 Three directions count as different when you could tell them apart as grey boxes, with the colours and typefaces removed.
 
@@ -50,7 +50,7 @@ Score nothing. Ask each direction:
 - **Job test.** Does the thing that makes it memorable also help with the one job? The best ideas are the useful part of the page, not an illustration next to it.
 - **Hands test.** Can you build it at full quality with what you have? A simple idea done perfectly beats a rich one done halfway. If it needs photographs or 3D that you cannot produce, choose another carrier.
 
-Then push it. Whatever the idea does, do it once more strongly than feels safe: larger, emptier, denser, flatter. Timid execution is the most common way a good idea ends up looking average.
+Then push it. Whatever the idea does, do it once more strongly than feels safe: larger, emptier, denser, flatter. Timid execution is the most common way a good idea ends up looking average. For a quiet design, pushing means more exact, not louder: fewer elements, finer steps, and the one special thing drawn with more care.
 
 ## Worked example
 

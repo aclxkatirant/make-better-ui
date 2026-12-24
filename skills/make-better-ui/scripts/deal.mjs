@@ -1,6 +1,6 @@
 // Deals starting constraints for three design directions.
 // Models asked for "three different ideas" return to the same few. Chance does not.
-// node deal.mjs [--for page|app] [--hands 3] [--seed text]
+// node deal.mjs [--for page|app|dashboard] [--tone quiet|bold] [--hands 3] [--seed text]
 import { createHash, randomBytes } from 'node:crypto';
 import { parseArgs, run, SetupError } from './browser.mjs';
 import { FONTS } from './fonts.mjs';
@@ -33,6 +33,20 @@ const CARRIERS = {
   ],
 };
 
+// The main element of a dashboard. Each one shows the whole system, not a sample of it.
+const DASHBOARD_CARRIERS = [
+  'Every item as one mark on a common scale. Normal ones crowd together, and the odd ones stand apart.',
+  'The path. Items sit at the step they have reached, so a jam is visible as a jam.',
+  'What is against what should be. The band of the expected is drawn first, and only the gap gets colour.',
+  'One dense table that is also the chart: every row has its own small drawing, on one shared scale.',
+  'Where the total comes from. Start, gains, losses and end in one connected drawing.',
+  'A plan of the real place or structure, with the live state in it.',
+  'A grid of time by thing, one cell each, where patterns show up as texture.',
+  'A situation report: two or three sentences with live figures in them, each one pointing to its evidence below.',
+  'A queue in order of urgency. The top item is open in full, the rest are single lines.',
+  'Small multiples: the same small chart for every item, same scale, sorted by what needs attention.',
+];
+
 // How the ground works. None of these is "off-white with an accent".
 const GROUNDS = {
   both: [
@@ -53,6 +67,15 @@ const GROUNDS = {
     'Dark, because the room it is used in is dark or the content is bright. If not, take visible grey steps instead.',
   ],
 };
+
+// Quiet designs: neutral grounds, and the character comes from precision. See references/quiet.md.
+const QUIET_GROUNDS = [
+  'Pure white. Structure comes from one-pixel lines in transparent ink, and from nothing else.',
+  'White panels on a light neutral grey (chroma 0), so that layers separate by tone and need no lines.',
+  'True black with one source of light. Greys are steps of that light.',
+  'Dark neutral, around L 0.16 with chroma 0, not blue. Raised things are lighter.',
+  'Neutral mid-grey, around L 0.92, with white for the one thing being worked on.',
+];
 
 // Left alone, models leave cream only to settle on pale blue. So the hue is dealt as well.
 const HUES = [[5, 'rose'], [28, 'brick red'], [48, 'orange'], [68, 'ochre'], [92, 'yellow'], [118, 'lime'], [145, 'leaf green'],
@@ -80,6 +103,15 @@ const LAYOUTS = {
   ],
 };
 
+LAYOUTS.dashboard = [
+  'Main element across the full width, about half the height. Below it three areas of clearly different widths.',
+  'Main element on the left, about 8 of 12 columns, over the full height. A narrow column on the right holds what needs action.',
+  'A slim row of figures at the top, one line high. Everything else is one large table that contains its own drawings.',
+  'Two rows of unequal height, shared column edges, hairlines that run through. No panels.',
+  'A narrow fixed column on the left holds all figures as a list. The rest belongs to the main element and one list.',
+  'Main element in the middle, inputs on its left, consequences on its right, so it reads as cause and effect.',
+];
+
 const VOICES = {
   wide: 'wide and engineered: used wide and heavy, few words per line',
   condensed: 'condensed and loud: very large, tight leading, saves width for long words',
@@ -104,6 +136,8 @@ const OFF_THE_TABLE = [
   'a horizontal bar that fills up',
 ];
 
+// Quiet and dashboard work needs text faces that stay clear at 13px.
+const FOR_QUIET = ['plain', 'humanist'];
 const FOR_APP = ['wide', 'condensed', 'plain', 'humanist', 'slab', 'round'];
 
 function random(seed) {
@@ -118,29 +152,32 @@ function random(seed) {
 }
 
 run(() => {
-  const options = parseArgs(process.argv.slice(2), { for: 'value', hands: 'value', seed: 'value' });
+  const options = parseArgs(process.argv.slice(2), { for: 'value', tone: 'value', hands: 'value', seed: 'value' });
   const kind = options.for ?? 'page';
-  if (!['page', 'app'].includes(kind)) throw new SetupError('--for must be page or app.');
+  if (!['page', 'app', 'dashboard'].includes(kind)) throw new SetupError('--for must be page, app or dashboard.');
+  const tone = options.tone ?? (kind === 'dashboard' ? 'quiet' : 'bold');
+  if (!['quiet', 'bold'].includes(tone)) throw new SetupError('--tone must be quiet or bold.');
+  const quiet = tone === 'quiet', dashboard = kind === 'dashboard';
   const hands = Number(options.hands ?? 3);
   if (!Number.isInteger(hands) || hands < 1 || hands > 6) throw new SetupError('--hands must be a whole number from 1 to 6.');
   const seed = options.seed ?? randomBytes(4).toString('hex');
-  const next = random(`${kind}:${seed}`);
+  const next = random(`${kind}:${tone}:${seed}`);
   const shuffled = (list) => { const copy = [...list]; for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [copy[i], copy[j]] = [copy[j], copy[i]]; } return copy; };
 
-  const carriers = shuffled([...CARRIERS.both, ...CARRIERS[kind]]);
-  const grounds = shuffled([...GROUNDS.both, ...GROUNDS[kind]]);
+  const carriers = shuffled(dashboard ? DASHBOARD_CARRIERS : [...CARRIERS.both, ...CARRIERS[kind]]);
+  const grounds = shuffled(quiet ? QUIET_GROUNDS : [...GROUNDS.both, ...GROUNDS[dashboard ? 'app' : kind]]);
   const hues = shuffled(HUES);
   const layouts = shuffled(LAYOUTS[kind]);
-  const voices = shuffled(kind === 'app' ? FOR_APP : Object.keys(VOICES));
+  const voices = quiet ? shuffled(FOR_QUIET).concat(shuffled(FOR_QUIET), shuffled(FOR_QUIET)) : shuffled(kind === 'page' ? Object.keys(VOICES) : FOR_APP);
 
-  console.log(`Three questions stay yours: what is the mechanism, what is the one job, which direction wins.\nSeed ${seed} (repeat with --seed ${seed})`);
+  console.log(`Three questions stay yours: what is the mechanism, what is the one job, which direction wins.\nTone ${tone}. Seed ${seed} (repeat with --seed ${seed})`);
   console.log(`\nOFF THE TABLE this time, in all three directions:\n  - ${shuffled(OFF_THE_TABLE).slice(0, 2).join('\n  - ')}`);
   for (let i = 0; i < hands; i++) {
     const fonts = shuffled(FONTS[voices[i]]).slice(0, 3);
     console.log(`\nHAND ${'ABCDEF'[i]}`);
     console.log(`  Carried by  ${carriers[i]}`);
     console.log(`  Ground      ${grounds[i]}`);
-    console.log(`  Hue         around ${hues[i][0]} in OKLCH (${hues[i][1]}), for the ground, or for the main colour if the ground is white or grey`);
+    console.log(`  Hue         around ${hues[i][0]} in OKLCH (${hues[i][1]}), ${quiet ? 'for the one accent only, on less than 3% of the screen. The ground stays neutral' : 'for the ground, or for the main colour if the ground is white or grey'}`);
     console.log(`  Layout      ${layouts[i]}`);
     console.log(`  Type voice  ${VOICES[voices[i]]}`);
     for (const font of fonts) console.log(`              ${font.split(':')[0].replaceAll('+', ' ').padEnd(28)} family=${font}`);
