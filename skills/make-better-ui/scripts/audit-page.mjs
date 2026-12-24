@@ -152,6 +152,17 @@ export function auditPage() {
   });
   if (cut.length) look.push({ title: `Text may be cut off by its box (${cut.length})`, items: group(cut.map(label)) });
 
+  // Text that leaves its column while the page itself still fits.
+  const spills = texts.filter((el) => !floating(el)).flatMap((el) => {
+    const range = document.createRange(); range.selectNodeContents(el);
+    const text = range.getBoundingClientRect(), seen = uncut(el, text);
+    const box = parents(el).slice(1).find((p) => { const s = getComputedStyle(p); return p !== document.body && p !== root && !s.display.startsWith('inline') && s.display !== 'contents' && p.clientWidth > 40; });
+    if (!box || getComputedStyle(el).position === 'absolute' || seen.right - seen.left < 3) return [];
+    const edge = box.getBoundingClientRect(), over = Math.round(Math.max(seen.right - edge.right, edge.left - seen.left));
+    return over > 6 ? [`${over}px ${label(el)}`] : [];
+  });
+  if (spills.length) look.push({ title: `Text sticks out of the box it belongs to (${spills.length})`, items: group(spills, 6) });
+
   const stumps = texts.filter((el) => getComputedStyle(el).textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth * 1.5);
   if (stumps.length) look.push({ title: `More than a third of the text is hidden behind an ellipsis (${stumps.length})`, items: group(stumps.map(label), 4) });
 
