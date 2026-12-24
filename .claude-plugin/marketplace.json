@@ -1,0 +1,12 @@
+{
+  "name": "make-better-ui",
+  "description": "The make-better-ui skill",
+  "owner": { "name": "aclxkatirant" },
+  "plugins": [
+    {
+      "name": "make-better-ui",
+      "source": "./",
+      "description": "A design process for AI agents that build user interfaces: one idea, decisions with reasons, and a look at the result."
+    }
+  ]
+}

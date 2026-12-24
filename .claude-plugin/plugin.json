@@ -1,0 +1,10 @@
+{
+  "name": "make-better-ui",
+  "description": "A design process for AI agents that build user interfaces: one idea, decisions with reasons, and a look at the result.",
+  "version": "1.0.0",
+  "author": { "name": "aclxkatirant", "url": "https://github.com/aclxkatirant" },
+  "homepage": "https://github.com/aclxkatirant/make-better-ui",
+  "repository": "https://github.com/aclxkatirant/make-better-ui",
+  "license": "MIT",
+  "keywords": ["design", "ui", "frontend", "dashboard", "landing-page", "charts"]
+}
