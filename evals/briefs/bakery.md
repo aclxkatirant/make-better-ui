@@ -1,0 +1,1 @@
+Kadıköy'de küçük bir mahalle fırını için web sitesi yap. Adı Taşbaşı Fırın. Ekşi mayalı ekmek, simit ve poğaça yapıyorlar; ekmek sabah 7'de ve öğleden sonra 4'te çıkıyor, çoğu gün akşama kalmıyor. Siteye girenler genelde bugün ne var, saat kaçta çıkıyor ve nerede diye bakıyor. Site Türkçe olacak.

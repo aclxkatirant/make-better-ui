@@ -1,0 +1,1 @@
+Build the shift handover screen for nurses on a 24-bed hospital ward. At 07:00 the night nurse hands over to the day nurse, standing at a shared desktop screen. The day nurse needs to see which patients changed overnight, what is due in the next two hours, and what is still unfinished. It is an internal web app, used every day.

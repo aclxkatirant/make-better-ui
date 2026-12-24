@@ -158,3 +158,11 @@ Başarı eşiği: beş istekten en az dördünde skill'li sonuç tercih edilir v
 ## Yazana bırakılanlar
 
 Rehberlerin iç düzeni ve uzunluğu, script'lerin komut seçenekleri, deneme isteklerinin son hali ve örneklerin konusu.
+
+## İnceleme sonrası netleşenler [Ö]
+
+- **Dördüncü iş boyu: iyileştirme.** Var olan ekranı güzelleştirme isteği ayrı bir yoldur. İşlev, içerik ve bilgi yapısı korunur; görünüşte bilinçli seçilmiş olan kalır, varsayılan olan değişir. Yön, ekranın zaten yapmaya çalıştığı şeyden çıkarılır.
+- **Marka nasıl anlaşılır?** Logo dosyası, marka dokümanı ya da özel seçilmiş ve tutarlı kullanılan font ve renk markadır. Framework'ün varsayılan paleti marka değildir. Belirsizse logo ve ana renk korunur ve bu varsayım kullanıcıya söylenir. Agent bunun için durmaz.
+- **Karşılaştırmanın tarafı** hiçbir tasarım skill'i kullanmayan agent'tır. README bundan fazlasını iddia etmez.
+- **Düzeltme bütçesi** en fazla iki turdur. Eşik yine tutmazsa sonuç olduğu gibi yazılır.
+- **Desteklenen agent'lar:** SKILL.md biçimini okuyan her agent için taşınabilir yazılır, yalnızca Claude Code'da denenir.

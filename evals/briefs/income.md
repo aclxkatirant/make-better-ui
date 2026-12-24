@@ -1,0 +1,1 @@
+Build the main dashboard for a personal finance app for freelancers whose income is irregular. The question they open it with is "how many months can I live on what I have, and is that getting better or worse?" They also want to see unpaid invoices and what to set aside for tax.

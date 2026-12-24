@@ -1,0 +1,1 @@
+Build the web page for a museum exhibition called "Reading the Water": 300 years of tide tables, harbour charts and the people who measured the sea by hand. It runs 14 March to 30 August at a maritime museum in a port city. Visitors should get a feel for the exhibition and book a timed ticket.

@@ -1,0 +1,1 @@
+Build a landing page for Relaypost, a service that receives webhooks for you, stores them, and retries delivery until your server accepts them. The audience is backend developers at small companies who have lost events when their own server was down. They should understand what it does and start a free account.
