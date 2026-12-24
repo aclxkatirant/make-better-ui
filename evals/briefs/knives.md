@@ -1,0 +1,1 @@
+Build a landing page for a small workshop that sharpens kitchen knives by post. People order a padded box, send up to six knives, and get them back sharp within a week. Most visitors have never had a knife sharpened and worry about posting blades. They should order a box.

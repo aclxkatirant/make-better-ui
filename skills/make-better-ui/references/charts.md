@@ -50,6 +50,7 @@ Hand-written SVG is fine and gives full control. If the project has a chart libr
 - The title is the finding: "Boarding slows after 18:00". Under it, small: what is plotted, unit, period.
 - Label lines at their end, next to a mark in the colour of the line. The words themselves stay in ink, because most data colours are too pale for text. A legend only when that is impossible.
 - Where something changed, mark the moment it began: "since 14:20". People ask for the start before they ask for the value.
+- No line runs through a word: move the label, or give it an outline in the colour of the ground (`paint-order: stroke`).
 - Mark the two or three points that matter, with value and reason. Not every point.
 - Axis labels at 11 to 13px **as shown on screen**. An SVG with a viewBox shrinks its text on a phone, to 6px and less. Draw for the real width: measure the container, redraw on resize, and use fewer labels when it is narrow.
 - Horizontal text only. Long names go on the left of horizontal bars.

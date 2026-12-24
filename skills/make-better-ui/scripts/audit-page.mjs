@@ -109,6 +109,21 @@ export function auditPage() {
   }
   if (chartLow.length) errors.push({ title: `Low contrast in chart text (${chartLow.length})`, items: group(chartLow.sort((a, b) => a.ratio - b.ratio).map((l) => l.text), 8) });
   if (chartCut.length) errors.push({ title: `Chart text cut off at the edge of its drawing (${chartCut.length})`, items: group(chartCut) });
+  // Straight lines that run through a label. A label with an outline or a filled shape behind it is fine.
+  const strokes = [...document.querySelectorAll('svg line')].filter((el) => { const s = getComputedStyle(el); return s.stroke !== 'none' && s.visibility === 'visible' && parents(el).reduce((o, p) => o * Number(getComputedStyle(p).opacity), Number(s.strokeOpacity)) > 0.25 && el.getClientRects().length > 0; });
+  const crossed = [...document.querySelectorAll('svg text')].filter((el) => {
+    const s = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (!visible(el) || s.stroke !== 'none' || r.width < 4 || r.height < 4) return false;
+    const svg = el.ownerSVGElement;
+    return strokes.some((l) => {
+      if (l.ownerSVGElement !== svg) return false;
+      const b = l.getBoundingClientRect(), upright = b.width < 3, flat = b.height < 3;
+      if (upright) return b.left > r.left + 3 && b.right < r.right - 3 && Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > r.height * 0.4;
+      if (flat) return b.top > r.top + r.height * 0.3 && b.bottom < r.bottom - r.height * 0.3 && Math.min(b.right, r.right) - Math.max(b.left, r.left) > 6;
+      return false;
+    });
+  });
+  if (crossed.length) look.push({ title: `Lines run through chart labels (${crossed.length}). Move the label, or give it an outline in the colour of the ground`, items: group(crossed.map(label), 6) });
   if (chartTiny.length) look.push({ title: `Chart text shown under 11px (${chartTiny.length})`, items: group(chartTiny, 4) });
   const pictures = shown.filter((el) => el.tagName === 'CANVAS' && el.getBoundingClientRect().width > 120);
   if (pictures.length) look.push({ title: `${pictures.length} canvas drawing(s): text in them was not measured, check it in the screenshot`, items: [] });
@@ -195,6 +210,8 @@ export function auditPage() {
   // Reading comfort.
   const tiny = texts.filter((el) => px(getComputedStyle(el).fontSize) < 12);
   if (tiny.length) look.push({ title: `Text under 12px (${tiny.length})`, items: group(tiny.map((el) => `${px(getComputedStyle(el).fontSize)}px ${label(el)}`), 4) });
+  const amount = (list) => list.reduce((n, el) => n + direct(el).length, 0), written = amount(texts), little = amount(texts.filter((el) => px(getComputedStyle(el).fontSize) < 13));
+  if (written > 200 && little / written > 0.4) look.push({ title: `${Math.round(100 * little / written)}% of the text is smaller than 13px. Show fewer things, or make it larger`, items: [] });
   const long = texts.filter((el) => {
     const text = el.innerText; if (text.length < 160) return false;
     const range = document.createRange(); range.selectNodeContents(el);
