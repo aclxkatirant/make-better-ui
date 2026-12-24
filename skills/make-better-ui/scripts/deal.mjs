@@ -113,6 +113,7 @@ const LAYOUTS = {
 };
 
 LAYOUTS.dashboard = [
+  'The familiar frame, done well: narrow navigation, one long panel of figures divided by hairlines, a wide column for the main chart and history, a narrow one for health and what comes next. For products with several sections.',
   'Main element across the full width, about half the height. Below it three areas of clearly different widths.',
   'Main element on the left, about 8 of 12 columns, over the full height. A narrow column on the right holds what needs action.',
   'A slim row of figures at the top, one line high. Everything else is one large table that contains its own drawings.',

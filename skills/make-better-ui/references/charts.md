@@ -39,6 +39,8 @@ Hand-written SVG is fine and gives full control. If the project has a chart libr
 - The data is the darkest or most saturated thing. Lines 1.5 to 2px, grid at 6 to 10% ink, no frame, no ticks.
 - One series in ink or the accent, the comparison in grey, thinner or dashed. More series: vary lightness within one hue first, then hue.
 - A fill below a line only when the area means something, such as an accumulated amount or a gap between two lines. Flat and pale, without a fade to nothing.
+- **A missing or unfinished day is not a zero.** A line that ends in a sudden drop because today has just begun is a false alarm. End the line at the last complete value, draw today as its own open mark, and leave a gap with a small mark where nothing was measured.
+- Axis labels never touch. If the last date matters, drop the one before it.
 - Bars: gap about a third of the bar, corners square or 2px at the outer end.
 - Projected, estimated or incomplete parts look different: outlined, dashed or hatched. The current day is not finished, so mark it.
 

@@ -8,6 +8,8 @@ Read [surface-app.md](surface-app.md) for tables and behaviour, [charts.md](char
 
 Sidebar with eight links on the left, "Welcome back, Anna", four equal cards with an icon, a number and a green percentage, a smooth area chart with a gradient, a doughnut, a table with pastel pills. It fits a gym and a bank equally well, because it was made from components and not from questions.
 
+The frame itself is not the mistake. A product with several sections needs navigation, and a row of figures is a good way to start. What makes the reflex weak is that nothing in it was decided. See *The familiar frame, done well* below.
+
 ## 1. Questions first
 
 Before layout, fill in this table. Each row becomes one area on the screen. An area without a row is left out.
@@ -41,6 +43,25 @@ If the subject really is one quantity over time, the main element is one excelle
 - Separate with space and hairlines on one continuous surface. A filled panel only where something really is a different layer. Never a box inside a box.
 - Areas that belong together touch. Cause sits next to effect: the fault beside the loss, the campaign beside its orders.
 - Check 1280x720, 1440x900 and 1920x1080. The first screen of a daily tool needs no scrolling at 1440x900. For wall screens, test legibility at a third of the size.
+
+### The familiar frame, done well
+
+For an admin panel or a product with several sections, sidebar + row of figures + main chart + lists is a sound choice. People know where to look. Then the quality has to come from decisions like these:
+
+- **Figures share one surface.** One long panel divided by hairlines, not four floating cards. Each cell has label, value, note and a small line of its history, on the same four baselines.
+- **One hue tells now from before.** Today in the full accent, earlier days in a dark shade of the same hue. The eye lands on today without a label.
+- **Every state is drawn, and explained.** No run that day, a run that failed, still running: each has its own mark under or in the chart, and a plain-word legend with it.
+- **Two columns with different work.** The wide one holds history and tables, the narrow one holds health and what comes next. Two to one, not half and half.
+- **The accent stays rare.** Selected page, today, the one main action. Green and red appear only as small state marks, and always with a word.
+- **Rows with a second line.** Name in ink, circumstance under it in second grey. A thin level line under a row can show its share without another column.
+- **Navigation is calm.** Plain words, one icon set, one selected item. Account at the bottom, nothing competing with the content.
+- A greeting is fine if the line below it carries news: the date, and when the data was last collected.
+
+What usually spoils this frame: labels too dim to read, axis dates that touch each other, a duration breaking over two lines, a dot whose colour is the only information, a caption saying "no data" above a line that has data.
+
+### On a dark ground
+
+Ground near black and neutral. Panels are at most one step lighter and carry a hairline of white at 10 to 14%. The line does the separating, not the fill. One accent that can glow, such as yellow, green or orange, with a dark shade of itself for past values. Any light behind the page is so weak that you only notice when it is removed.
 
 ## 4. Numbers
 
@@ -77,8 +98,8 @@ Urgent things look urgent: a warm, strong tone for what costs money now. Calm bl
 - **Period control** next to the title it affects, with the actual dates written out. Comparison is on by default.
 - **Linked pointing.** Pointing at a day, a row or a mark highlights the same thing in every other area. This does more for the feeling of quality than any decoration.
 - **Statuses** as shape plus word: a small mark in front of plain text. Pastel pills in every row turn a table into confetti.
-- **Navigation takes little.** If there is one screen, there is no sidebar. If there are several, a slim bar or a narrow list. Do not invent links to pages that do not exist.
-- **No greeting, no filler, no icon per card.** The title states the situation: "Two boats late, evening nearly full".
+- **Navigation when there is somewhere to go.** With one screen there is no sidebar. With several sections, a narrow list. Do not invent links to pages nobody asked for.
+- **The first line carries news.** "Two boats late, evening nearly full" is better than a greeting alone. Icons only where they help to find something again.
 - **Good day, bad day.** Try the layout with nothing wrong and with everything wrong. On a good day it should look calm and say so.
 - **First day.** With no data, each area says what will appear there and how to start it.
 

@@ -47,7 +47,7 @@ node <skill>/scripts/deal.mjs --for dashboard   # overviews, monitoring, analyti
 
 **Tone** comes from the request. Add `--tone quiet` when the user says clean, minimal, simple, professional, elegant, *sade* or *profesyonel*, or names a restrained site as a reference. Dashboards are quiet unless the user wants otherwise. Quiet work follows [quiet.md](references/quiet.md): neutral ground, one small accent, character from precision. A loud answer to a request for something professional is a wrong answer, however original it is.
 
-**c. Write three directions**, one per dealt hand. Each is a single sentence that starts from **the mechanism or the answer**, then says what carries it and what is there to look at. Change a dealt constraint only when it stops people from doing the one job, and say so.
+**c. Write three directions**, one per dealt hand. Each is a single sentence that starts from **the mechanism or the answer**, then says what carries it and what is there to look at. What the user asked for (dark, a brand colour, a menu) always beats the deal. Otherwise change a dealt constraint only when it stops people from doing the one job, and say so.
 
 > For a service that tracks tyre wear on delivery vans.
 > Good: "The page loses its tread. Thick black grooves thin out as the kilometres rise, and black means *rubber left* everywhere."
@@ -134,5 +134,5 @@ In a few lines: the idea, the decisions that matter, what you assumed or invente
 | "I avoided every cliché, so it is good" | Avoiding is not an idea. Clean and forgettable also fails. |
 | "I'll add one more effect to make it special" | Specialness comes from pushing the one idea further, not from a second one. |
 | "The user already has a gradient, so it is their brand" | See the brand test in redesign.md. |
-| "Four stat cards, a chart and a table: that is what a dashboard is" | That is what a component library is. Start from the questions in surface-dashboard.md. |
+| "Four stat cards, a chart and a table: that is what a dashboard is" | The frame may stay if the product has several sections. The decisions inside it have to be yours: start from the questions in surface-dashboard.md. |
 | "I checked the code carefully" | Look at the picture. |
