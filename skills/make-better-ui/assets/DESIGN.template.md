@@ -26,7 +26,7 @@ Every line ends with a *because* that would be false for another product.
 - **Layout:** <structure and widths>, because <...>
 - **Spacing:** <the few values in use: inside a group, between groups, between sections>
 - **Edges:** <how things are separated: tone, line, space or shadow; corner radii>, because <...>
-- **Motion:** <what moves, when, how long>, because <...>, or "none"
+- **Motion:** arriving <curve>, moving <curve>, leaving <curve>; <three durations>. The movements that matter: <what, from where to where, who leads>, because <...>. Or "none", because <...>
 - **Voice:** <how it speaks, with one real example line>
 
 ## Not doing

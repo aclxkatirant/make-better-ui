@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion recipes: running page, read the source</title>
+<style>
+  :root {
+    --out: cubic-bezier(.2, .9, .25, 1);
+    --move: cubic-bezier(.65, 0, .2, 1);
+    --leave: cubic-bezier(.5, 0, .9, .4);
+    --quick: 120ms; --base: 200ms; --large: 340ms;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; font: 16px/1.5 system-ui, sans-serif; color: #17181a; background: #fff; }
+  h1 { font-size: 28px; margin: 0 0 24px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; max-width: 1200px; }
+  section { min-height: 190px; border-top: 1px solid #d9dadd; padding-top: 14px; }
+  button { font: inherit; padding: 9px 16px; border: 1px solid #17181a; background: #17181a; color: #fff; border-radius: 6px; }
+  button.plain { background: #fff; color: inherit; border-color: #b9bbc0; }
+  :focus-visible { outline: 2px solid #1a5fd0; outline-offset: 2px; }
+
+  /* press */
+  button { transition: transform var(--quick) var(--out), background-color var(--quick) var(--out); }
+  button:active { transform: scale(.97); transition-duration: 40ms; }
+
+  /* menu */
+  .menu { position: fixed; inset: auto; margin: 0; width: 220px; padding: 6px; border: 1px solid #d9dadd; border-radius: 10px; box-shadow: 0 1px 2px #0002, 0 12px 28px -8px #0003;
+    transform-origin: 0 0; opacity: 0; transform: scale(.95) translateY(-4px);
+    transition: opacity 130ms var(--leave), transform 130ms var(--leave), display 130ms allow-discrete, overlay 130ms allow-discrete; }
+  .menu:popover-open { opacity: 1; transform: none; transition-duration: var(--base); transition-timing-function: var(--out); }
+  @starting-style { .menu:popover-open { opacity: 0; transform: scale(.95) translateY(-4px); } }
+  .menu a { display: block; padding: 7px 10px; color: inherit; text-decoration: none; border-radius: 5px; }
+
+  /* tabs */
+  .tabs { position: relative; display: inline-flex; padding: 4px; border-radius: 9px; background: #ebecee; }
+  .tabs button { position: relative; background: none; border: 0; color: #55585e; }
+  .tabs button[aria-selected="true"] { color: #17181a; }
+  .tabs i { position: absolute; left: 0; top: 4px; bottom: 4px; width: 1px; background: #fff; border-radius: 6px; box-shadow: 0 1px 2px #0003; transform-origin: 0 50%; }
+  .tabs.ready i { transition: transform 260ms var(--move), width 260ms var(--move); }
+
+  /* list */
+  ul { list-style: none; margin: 0 0 12px; padding: 0; }
+  li { position: relative; display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ebecee; background: #fff; }
+
+  /* board */
+  .board { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .board > div { height: 170px; overflow: auto; background: #ebecee; border-radius: 8px; padding: 8px; }
+  .board button { display: block; width: 100%; margin-bottom: 8px; text-align: left; background: #fff; color: inherit; border-color: #d9dadd; }
+
+  /* opening of the page: once, on the first screen only */
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  .opens { animation: rise 420ms var(--out) backwards; animation-delay: calc(var(--n, 0) * 60ms); }
+
+  /* expanding row */
+  .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--base) var(--out); }
+  .fold > div { overflow: hidden; visibility: hidden; opacity: 0; transition: opacity 120ms, visibility 0s var(--base); }
+  .fold.open { grid-template-rows: 1fr; }
+  .fold.open > div { visibility: visible; opacity: 1; transition: opacity 180ms 60ms, visibility 0s; }
+
+  /* figure */
+  .figure { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; display: inline-flex; overflow: hidden; }
+  .figure span { display: inline-grid; }
+  .figure b { grid-area: 1 / 1; font-weight: inherit; }
+
+  /* chart */
+  .bars { display: flex; align-items: end; gap: 8px; height: 110px; border-bottom: 1px solid #17181a; margin-bottom: 12px; }
+  .bars i { flex: 1; height: 100%; background: #1a5fd0; transform-origin: 50% 100%; transition: transform 380ms var(--move); transition-delay: calc(var(--i) * 18ms); }
+
+  /* save button */
+  .save { display: inline-grid; min-width: 110px; }
+  .save span { grid-area: 1 / 1; transition: opacity 140ms, transform var(--base) var(--out), filter 140ms; }
+  .save span:not([data-on]) { opacity: 0; transform: translateY(6px); filter: blur(2px); }
+
+  /* dialog */
+  dialog { border: 0; border-radius: 14px; padding: 24px; width: 340px; box-shadow: 0 24px 60px -12px #0005; opacity: 0; transform: translateY(10px) scale(.98);
+    transition: opacity 170ms var(--leave), transform 170ms var(--leave), display 170ms allow-discrete, overlay 170ms allow-discrete; }
+  dialog[open] { opacity: 1; transform: none; transition-duration: 280ms; transition-timing-function: var(--out); }
+  dialog::backdrop { background: #0b0c0e00; transition: background-color 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; }
+  dialog[open]::backdrop { background: #0b0c0e73; }
+  @starting-style { dialog[open] { opacity: 0; transform: translateY(10px) scale(.98); } dialog[open]::backdrop { background: #0b0c0e00; } }
+
+  @media (max-width: 700px) { body { padding: 20px 16px; } main { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after, ::backdrop { transition-property: opacity, color, background-color, display, overlay, visibility !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<h1 class="opens">Motion recipes, running</h1>
+<main class="opens" style="--n:1">
+  <section><h2>Menu</h2><button id="more" popovertarget="menu">More</button>
+    <div id="menu" class="menu" popover><a href="#a">Rename</a><a href="#b">Duplicate</a><a href="#c">Move to archive</a></div></section>
+  <section><h2>Tabs</h2><div class="tabs" role="tablist"><i></i><button role="tab" aria-selected="true">Day</button><button role="tab" aria-selected="false" id="week">Week</button><button role="tab" aria-selected="false" id="quarter">Whole quarter</button></div></section>
+  <section><h2>List</h2><ul id="list"><li data-id="1"><span>Harbour, 07:20</span><span>on time</span></li><li data-id="2"><span>Island, 07:45</span><span>on time</span></li><li data-id="3"><span>Bridge, 08:05</span><span>late</span></li></ul>
+    <button id="add" class="plain">Add</button> <button id="drop" class="plain">Remove first</button> <button id="late" class="plain">Late first</button></section>
+  <section><h2>Row that opens</h2><button id="open" class="plain" aria-expanded="false">Why is it late?</button><div class="fold" id="fold"><div><p>Fog at the bridge since 07:50. The next boat takes both groups.</p></div></div></section>
+  <section><h2>Figure</h2><div class="figure" id="figure" aria-live="polite"></div><p><button id="more-people" class="plain">Next hour</button></p></section>
+  <section><h2>Bars</h2><div class="bars" id="bars"></div><button id="period" class="plain">Other week</button></section>
+  <section><h2>Save</h2><button class="save" id="save"><span data-on>Save</span><span>Saving</span><span>Saved</span></button></section>
+  <section><h2>Board</h2><div class="board" id="board"><div><button data-id="a">Posters</button><button data-id="b">Menu cards</button><button data-id="c">Flyers</button></div><div><button data-id="d">Tickets</button></div></div></section>
+  <section><h2>Dialog</h2><button id="ask">Cancel the sailing</button><dialog id="dialog"><h2>Cancel the 08:05?</h2><p>38 people have a ticket and get a message.</p><button id="close" class="plain">Keep it</button></dialog></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Menu: place it under its button when it opens.
+$('#menu').addEventListener('beforetoggle', (e) => { if (e.newState === 'open') { const r = $('#more').getBoundingClientRect(); $('#menu').style.left = r.left + 'px'; $('#menu').style.top = r.bottom + 6 + 'px'; } });
+
+// Tabs: one marker that travels.
+const tabs = $('.tabs'), marker = $('.tabs i');
+const place = (tab) => { marker.style.width = tab.offsetWidth + 'px'; marker.style.transform = `translateX(${tab.offsetLeft}px)`; };
+place($('.tabs [aria-selected="true"]'));
+requestAnimationFrame(() => tabs.classList.add('ready'));
+tabs.addEventListener('click', (e) => { const tab = e.target.closest('button'); if (!tab) return; tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b === tab)); place(tab); });
+
+// Lists and boards: measure, change, then let everything travel from where it was.
+// `lead` is the item people are following. It travels in a copy above everything, so nothing cuts it off or covers it.
+const copies = new WeakMap();
+function rearrange(root, change, lead) {
+  const spot = (el) => (copies.get(el) ?? el).getBoundingClientRect();
+  const before = new Map([...root.querySelectorAll('[data-id]')].map((el) => [el, spot(el)]));
+  const height = root.offsetHeight, focused = document.activeElement;
+  change();
+  if (before.has(focused) && focused.isConnected) focused.focus({ preventScroll: true });
+  if (calm.matches) { lead?.animate([{ outline: '2px solid currentColor' }, { outline: '2px solid transparent' }], 900); return; }
+  const move = 'cubic-bezier(.65,0,.2,1)', out = 'cubic-bezier(.2,.9,.25,1)';
+  for (const el of root.querySelectorAll('[data-id]')) {
+    const old = before.get(el);
+    copies.get(el)?.remove(); copies.delete(el);
+    const now = el.getBoundingClientRect();
+    if (!old) { el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: out }); continue; }
+    const x = old.left - now.left, y = old.top - now.top;
+    if (!x && !y) continue;
+    const path = [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }];
+    if (el !== lead) { el.animate(path, { duration: 260, delay: 40, easing: move, fill: 'backwards' }); continue; }
+    const time = { duration: Math.min(420, 260 + Math.hypot(x, y) * .2), easing: move }, copy = el.cloneNode(true);
+    copy.removeAttribute('data-id'); copy.removeAttribute('id'); copy.inert = true; copy.ariaHidden = 'true';
+    Object.assign(copy.style, { position: 'fixed', left: now.left + 'px', top: now.top + 'px', width: now.width + 'px', height: now.height + 'px', margin: 0, zIndex: 50, pointerEvents: 'none' });
+    root.append(copy); copies.set(el, copy);
+    // An ancestor with a transform or filter shifts fixed elements, so correct by what it did.
+    const at = copy.getBoundingClientRect();
+    copy.style.left = 2 * now.left - at.left + 'px'; copy.style.top = 2 * now.top - at.top + 'px';
+    el.animate([{ opacity: 0 }, { opacity: 0 }], time);
+    copy.animate(path, time).finished.then(() => { copy.remove(); if (copies.get(el) === copy) copies.delete(el); }, () => {});
+  }
+  // What stands below follows, instead of jumping.
+  if (height !== root.offsetHeight) root.animate([{ height: height + 'px' }, { height: root.offsetHeight + 'px' }], { duration: 260, delay: 40, easing: move, fill: 'backwards' });
+}
+// Leaving: the item goes first, then the gap closes.
+async function remove(root, el) {
+  if (!calm.matches) await el.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(16px)' }], { duration: 140, easing: 'cubic-bezier(.5,0,.9,.4)', fill: 'forwards' }).finished;
+  rearrange(root, () => el.remove());
+}
+let next = 4;
+$('#add').onclick = () => rearrange($('#list'), () => { const li = document.createElement('li'); li.dataset.id = next++; li.innerHTML = '<span>Market, 08:20</span><span>on time</span>'; $('#list').prepend(li); });
+$('#drop').onclick = () => { const li = $('#list').firstElementChild; if (li) remove($('#list'), li); };
+$('#late').onclick = () => { const li = [...$('#list').children].find((x) => x.textContent.includes('late')); if (li) rearrange($('#list'), () => $('#list').prepend(li), li); };
+
+// Board: a card changes columns. Each column scrolls by itself.
+$('#board').onclick = (e) => { const card = e.target.closest('[data-id]'); if (!card) return; const [a, b] = $('#board').children, to = card.parentElement === a ? b : a; rearrange($('#board'), () => to.append(card), card); };
+
+// Row that opens.
+$('#open').onclick = () => { const open = $('#fold').classList.toggle('open'); $('#open').setAttribute('aria-expanded', open); };
+
+// Figure: only the digits that change move, in the direction of the change.
+function show(el, value) {
+  const text = value.toLocaleString('en'), old = el.dataset.value === undefined ? null : Number(el.dataset.value);
+  const was = (el.dataset.text ?? '').padStart(text.length), up = old === null || value > old;
+  el.dataset.value = value; el.dataset.text = text;
+  el.setAttribute('aria-label', text);
+  el.replaceChildren(...[...text].map((c, i) => {
+    const slot = document.createElement('span'), now = document.createElement('b'); now.textContent = c; slot.append(now); slot.ariaHidden = 'true';
+    if (old !== null && was[i] !== c && !calm.matches) {
+      const gone = document.createElement('b'); gone.textContent = was[i]; slot.append(gone);
+      const o = { duration: 260, delay: (text.length - 1 - i) * 25, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'both' }, d = up ? 1 : -1;
+      now.animate([{ transform: `translateY(${d * 100}%)` }, { transform: 'none' }], o);
+      gone.animate([{ transform: 'none' }, { transform: `translateY(${d * -100}%)` }], o).finished.then(() => gone.remove(), () => {});
+    }
+    return slot;
+  }));
+}
+show($('#figure'), 1284); $('#more-people').onclick = () => show($('#figure'), Number($('#figure').dataset.value) + 37);
+
+// Bars: the same bars change height, instead of being drawn anew.
+const weeks = [[.4, .55, .5, .7, .9, .75, .3], [.6, .5, .72, .64, .8, .95, .45]]; let week = 0;
+$('#bars').innerHTML = weeks[0].map((v, i) => `<i style="--i:${i};transform:scaleY(${v})"></i>`).join('');
+$('#period').onclick = () => { week = 1 - week; [...$('#bars').children].forEach((b, i) => { b.style.transform = `scaleY(${weeks[week][i]})`; }); };
+
+// Save: the words change places, the button keeps its width.
+$('#save').onclick = () => { const [a, b, c] = $('#save').children, on = (el) => { for (const x of [a, b, c]) x.toggleAttribute('data-on', x === el); }; on(b); setTimeout(() => { on(c); setTimeout(() => on(a), 1600); }, 700); };
+
+$('#ask').onclick = () => $('#dialog').showModal(); $('#close').onclick = () => $('#dialog').close();
+</script>
+</body>
+</html>

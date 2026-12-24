@@ -72,7 +72,7 @@ Read the guides for the decisions you are making:
 | What to show when you have no photographs | [imagery.md](references/imagery.md) |
 | Charts, sparklines, data tables | [charts.md](references/charts.md) |
 | A restrained, clean or professional look | [quiet.md](references/quiet.md) |
-| Animation and interaction feedback | [motion.md](references/motion.md) |
+| Animation, transitions, feedback: whenever something opens, moves or changes | [motion.md](references/motion.md), with [recipes that run](assets/motion-recipes.html) |
 | Headlines, labels, sample data, languages | [writing.md](references/writing.md) |
 
 And the one for your surface: [landing](references/surface-landing.md), [dashboard](references/surface-dashboard.md), [app or tool](references/surface-app.md), [form or flow](references/surface-form.md). For any page people open on a phone, also [mobile](references/surface-mobile.md).
@@ -95,7 +95,7 @@ node <skill>/scripts/look.mjs  <url or file.html> --slices --squint
 node <skill>/scripts/check.mjs <url or file.html>
 ```
 
-`look` saves screenshots. **Open them with your image or file reading tool.** `check` measures contrast, overflow, focus and fonts, and asks about habits. Both use an installed Chrome or Edge.
+`look` saves screenshots. **Open them with your image or file reading tool.** `check` measures contrast, overflow, focus and fonts, and asks about habits. If anything on the page moves, `film.mjs` shows it as a strip of frames: `film.mjs page.html --click "#save"`. All of them use an installed Chrome or Edge.
 
 Then follow [critique.md](references/critique.md). Each round:
 

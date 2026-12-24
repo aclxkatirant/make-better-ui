@@ -4,12 +4,14 @@ Before the finishing guide was written, these public skills and guides were read
 
 | Source | Licence | What it changed here |
 |---|---|---|
-| [emilkowalski/skill](https://github.com/emilkowalski/skill) | MIT | Motion is decided by how often people see it. Menus grow from their control. Difficult but realistic data as a test |
+| [emilkowalski/skill](https://github.com/emilkowalski/skill) | MIT | Motion is decided by how often people see it. Menus grow from their control. Looking at motion frame by frame, which became `film.mjs`. Difficult but realistic data as a test |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | On working screens the subject supplies one signature move, not the controls. Styling what the browser leaves unstyled |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | Quiet success, undo instead of confirmation, one vertical scale per chart, words in charts stay in ink |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | Light and contact shadow in drawings, how large a product view has to be, how to crop photographs |
-| [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | see repository | State in the address, `color-scheme`, selects on Windows, number and date formats |
+| [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | MIT | State in the address, `color-scheme`, selects on Windows, number and date formats |
 | [anthropics/skills, frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | see repository | Confirmed the list of current habits |
+| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT | One thing leads a movement, the others follow |
+| [oil-oil/oil-ui](https://github.com/oil-oil/oil-ui) | MIT | One curve for the whole product, weight shown by duration |
 | [LeoStehlik/no-slop-ui](https://github.com/LeoStehlik/no-slop-ui) | MIT | Removing what repeats before rewriting it |
 
 ## Where this skill does something else

@@ -8,7 +8,7 @@ You wrote the code, so you will tend to see what you meant. The method below mak
 node <skill>/scripts/look.mjs page.html --slices --squint
 ```
 
-Open, in this order: desktop first screen, squint, desktop full page, the slices, phone first screen, phone full page. Also open the important states (`--click ".menu-button"`), and the second theme if there is one.
+Open, in this order: desktop first screen, squint, desktop full page, the slices, phone first screen, phone full page. Also open the important states (`--click ".menu-button"`), and the second theme if there is one. If something moves, film it ([motion.md](motion.md), last section).
 
 ## 2. Describe before judging
 
