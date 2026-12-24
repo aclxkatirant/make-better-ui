@@ -1,6 +1,6 @@
 ---
 name: make-better-ui
-description: Use when designing, building, restyling or improving any user interface - landing page, website, dashboard, admin panel, analytics, chart, web app screen, form, component - and when a UI looks generic, templated, AI-generated, bland, "slop", or the user asks for something beautiful, distinctive, polished or professionally designed. Works with any web stack (HTML, CSS, Tailwind, React, Vue, Svelte).
+description: Use when designing, building, restyling or improving any user interface - landing page, website, dashboard, admin panel, analytics, chart, web app screen, form, component, UI animation or transition - and when a UI looks generic, templated, AI-generated, bland, "slop", or the user asks for something beautiful, distinctive, polished or professionally designed. Works with any web stack (HTML, CSS, Tailwind, React, Vue, Svelte).
 license: MIT
 ---
 

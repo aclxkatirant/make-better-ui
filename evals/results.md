@@ -82,3 +82,21 @@ A separate agent saw all first-round pages without and with the skill, and count
 |---|---|---|
 | Without the skill | about 64,000 | 67 seconds |
 | With the skill | about 119,000 | 8 minutes |
+
+## Pictures
+
+Left without the skill, right with it. Same request, same model, one attempt each.
+
+![Four dashboards, without and with the skill](../docs/images/dashboards.webp)
+
+The empty panels in the second row on the left are what the agent delivered: it had not opened the page.
+
+![Pages for a choir, a developer tool and a museum, without and with the skill](../docs/images/pages.webp)
+
+![A page for a monitoring service, without and with the skill](../docs/images/quiet.webp)
+
+![An order list, redesigned without and with the skill](../docs/images/redesign.webp)
+
+![A card moving to the next column, frame by frame](../docs/images/motion.webp)
+
+Above without the skill: the card is cut off at the edge of its column, under a dimmed page. Below with it: the card stays whole. The stray dot beside it has been fixed in the recipe since.

@@ -1,12 +1,12 @@
 {
   "name": "make-better-ui",
-  "description": "The make-better-ui skill",
+  "description": "UI design skill for AI agents",
   "owner": { "name": "aclxkatirant" },
   "plugins": [
     {
       "name": "make-better-ui",
       "source": "./",
-      "description": "A design process for AI agents that build user interfaces: one idea, decisions with reasons, and a look at the result."
+      "description": "UI design skill for AI agents. Makes beautiful, professional interfaces instead of AI slop: dashboards, landing pages, web apps, forms, charts and UI animations. The agent looks at its own work in a browser and fixes it."
     }
   ]
 }

@@ -1,24 +1,21 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="192" alt="Make better UI logosu: içinde bakan bir göz olan piksel çizimi tarayıcı penceresi">
+
 # Make better UI
 
-Arayüz yapan yapay zekâ agent'ları için bir skill. Sayfaların, uygulamaların ve dashboard'ların üretilmiş gibi değil, düşünülmüş gibi görünmesini sağlar.
+**Yapay zekâ agent'ları için arayüz tasarım skill'i.**<br>
+Birbirinin aynısı AI tasarımları yerine güzel ve profesyonel arayüzler, çünkü agent yaptığı şeye dönüp bakıyor.
 
-[English](README.md)
+[Kurulum](#kurulum) · [Nasıl çalışır](#nasıl-çalışır) · [Neleri kapsar](#neleri-kapsar) · [Sonuçlar](#işe-yarıyor-mu) · [English](README.md)
 
-![Aynı istek ve aynı modelle yapılmış dört dashboard, skill'siz ve skill'li](docs/images/dashboards.webp)
+</div>
 
-*Aynı istek, aynı model, birer deneme. Solda ikinci sıradaki boş kutular agent'ın teslim ettiği hâl: sayfayı hiç açıp bakmamıştı.*
+<br>
 
-## Neden?
+Bir agent'tan tanıtım sayfası istersen herkesinkiyle aynı sayfa gelir. Dashboard istersen dört kart, bir grafik, bir tablo gelir.
 
-Bir agent'tan tanıtım sayfası istersen krem kâğıt zemin, süslü bir serif, solda yazı, sağda kutu gelir. Dashboard istersen dört kart, bir grafik, bir tablo gelir. İlk testimizde sekiz sayfanın sekizi de krem zeminliydi. Ürünün fırın ya da hastane servisi olması fark etmedi.
-
-Modele yasak listesi vermek onu yalnızca bir sonraki alışkanlığına götürüyor. Bu yüzden skill bir süreç öğretir:
-
-1. **Anla.** Ekranı kim, hangi iş için kullanıyor? Ürün aslında ne *yapıyor*?
-2. **Fikri bul.** Fikir mesleğin görüntüsünden değil, ürünün yaptığı işten çıkar. Agent aklına ilk gelen tasarımı yazıp kenara koyar. Küçük bir betik ona alışkanlıklarının dışından başlangıç kısıtları dağıtır.
-3. **Yazarak karar ver.** `DESIGN.md` her seçimi, yalnızca bu ürün için geçerli bir gerekçeyle kaydeder.
-4. **Yap.** Önce fikri taşıyan parça yapılır.
-5. **Bak ve düzelt.** Agent ekran görüntüsü alır, açar, en zayıf üç şeyi yazar ve değiştirir. En az iki kez.
+Make better UI agent'a bir tasarım süreci öğretir: ürünün gerçekten yaptığı işten tek bir fikir çıkar, her kararı gerekçesiyle yaz, sayfayı yap, sonra tarayıcıda açıp zayıf yerlerini düzelt. Dashboard, tanıtım sayfası, web uygulaması, form, grafik ve arayüz animasyonları için kullanılır. HTML, CSS, Tailwind, React, Vue ve Svelte ile çalışır.
 
 ## Kurulum
 
@@ -29,80 +26,96 @@ Modele yasak listesi vermek onu yalnızca bir sonraki alışkanlığına götür
 /plugin install make-better-ui@make-better-ui
 ```
 
-**Diğer agent'lar ya da elle kurulum:** `skills/make-better-ui` klasörünü agent'ının skill'leri aradığı yere kopyala, örneğin `~/.claude/skills/` ya da `~/.agents/skills/`.
+**Codex, Cursor, Gemini CLI ve diğer agent'lar**
 
-Betikler için [Node.js](https://nodejs.org) 22 veya üstü, ekran görüntüleri için de bilgisayarda Chrome ya da Edge gerekir. Başka bir şey kurulmaz. Bunlar yoksa rehberler yine çalışır, ama agent sonucu göremez.
+```
+npx skills add aclxkatirant/make-better-ui
+```
 
-## Kullanım
+**Elle:** [`skills/make-better-ui`](skills/make-better-ui) klasörünü agent'ının skill'leri aradığı yere kopyala, örneğin `.agents/skills/` ya da `.claude/skills/`.
 
-Her zamanki gibi iste:
+Sonra her zamanki gibi iste:
 
 > Yedekleme servisimiz için koyu temalı, profesyonel bir yönetim paneli tasarla. Her gece 24 sunucu yedekliyoruz.
 
 > Bu ayarlar sayfası çok sıradan duruyor. Güzelleştir ama menüye dokunma.
 
-- **Sade, temiz** ya da **profesyonel** dersen veya beğendiğin bir siteyi söylersen tasarım sakin kalır: nötr zemin, tek vurgu rengi, ince işçilik. Dashboard'lar kendiliğinden sakindir.
-- Senin istediğin skill'den önce gelir. Koyu tema, marka rengi ya da yan menü istersen öyle olur.
-- Küçük düzeltmelerde agent var olan tasarımına uyar ve süreci atlar.
+## Nasıl çalışır?
 
-## İçinde ne var?
+<table>
+<tr>
+<td width="84" align="center"><img src="docs/images/step-understand.svg" width="54" alt=""></td>
+<td><b>Anla.</b> Bu ekranı kim, hangi iş için kullanıyor? Ürün aslında ne yapıyor?</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-idea.svg" width="54" alt=""></td>
+<td><b>Fikri bul.</b> Agent aklına ilk gelen tasarımı yazıp kenara koyar. Küçük bir betik ona alışkanlıklarının dışından başlangıç sınırları dağıtır.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-decide.svg" width="54" alt=""></td>
+<td><b>Yazarak karar ver.</b> <code>DESIGN.md</code> her yazı tipi, renk, düzen ve hareket kararını, yalnızca bu ürün için geçerli bir gerekçeyle tutar.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-build.svg" width="54" alt=""></td>
+<td><b>Yap.</b> Önce fikri taşıyan parça gelir: tam kalitede, gerçek içerikle ve bütün durumlarıyla.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-look.svg" width="54" alt=""></td>
+<td><b>Bak ve düzelt.</b> Agent sayfanın ekran görüntüsünü açar, en zayıf üç şeyi yazar ve değiştirir. En az iki kez.</td>
+</tr>
+</table>
 
-| Parça | Ne işe yarar |
+Senin istediğin her zaman önce gelir. Koyu tema, marka rengin ya da yan menü istersen öyle olur. *Sade*, *temiz* ya da *profesyonel* dersen veya beğendiğin bir siteyi söylersen tasarım sakin kalır. Küçük düzeltmelerde agent var olan tasarımına uyar ve süreci atlar.
+
+## Neleri kapsar?
+
+| | |
 |---|---|
-| [SKILL.md](skills/make-better-ui/SKILL.md) | süreç |
-| [references](skills/make-better-ui/references) | gerektiğinde okunan rehberler: yön, yazı, renk, düzen, malzeme, görsel, grafik, hareket, metin, sakin tasarım, bitiş, eleştiri, yenileme |
-| ekran rehberleri | tanıtım sayfası, dashboard, uygulama, form, telefon |
-| [studies.md](skills/make-better-ui/references/studies.md) | resend.com, vercel.com, cloudflare.com, apple.com, netflix.com ve başka sitelerin neyi nasıl yaptığı (kodlarından okundu) |
-| [motion-recipes.html](skills/make-better-ui/assets/motion-recipes.html) | örnek alınacak animasyonların çalıştığı sayfa: menü, sekme, pencere, sütun değiştiren kart, dönen rakam |
-| `deal.mjs` | modelin alışkanlıklarının dışından başlangıç kısıtları |
-| `look.mjs` | masaüstü ve telefon boyunda, dilimli ve bulanık ekran görüntüleri |
-| `film.mjs` | animasyonu kare kare çeker, böylece agent ona bakabilir |
-| `check.mjs` | kontrast, taşma, kesilen ya da çakışan yazı, grafik, odak ve font denetimi, ayrıca alışkanlıklar hakkında sorular |
-| `fonts.mjs` | Google fontunun gerçekten var olduğunu ve ğ, ş, İ gibi harfleri içerdiğini kontrol eder |
+| **Ekranlar** | [dashboard ve yönetim paneli](skills/make-better-ui/references/surface-dashboard.md), [tanıtım sayfası](skills/make-better-ui/references/surface-landing.md), [web uygulaması](skills/make-better-ui/references/surface-app.md), [form](skills/make-better-ui/references/surface-form.md), [telefon](skills/make-better-ui/references/surface-mobile.md) |
+| **İşçilik** | [yazı](skills/make-better-ui/references/typography.md), [renk ve koyu tema](skills/make-better-ui/references/color.md), [düzen](skills/make-better-ui/references/composition.md), [grafik](skills/make-better-ui/references/charts.md), [görsel](skills/make-better-ui/references/imagery.md), [arayüz metni](skills/make-better-ui/references/writing.md) |
+| **Animasyon** | [neyin ne zaman hareket edeceği](skills/make-better-ui/references/motion.md) ve [çalışan örnekler](skills/make-better-ui/assets/motion-recipes.html): menü, sekme, pencere, sütun değiştiren kart, dönen rakam |
+| **Var olan sayfalar** | [iyi yanlarını bozmadan yenileme](skills/make-better-ui/references/redesign.md), [bitiş](skills/make-better-ui/references/finish.md), [eleştiri](skills/make-better-ui/references/critique.md) |
 
-Denetim ve film betikleri tek başına da çalışır:
+### Agent'a göz olan araçlar
+
+| Betik | Ne yapar |
+|---|---|
+| `look.mjs` | masaüstü ve telefon boyunda, dilimli ve bulanık ekran görüntüsü alır |
+| `check.mjs` | kontrast, taşma, kesilen yazı, grafik etiketi, odak ve font ölçer |
+| `film.mjs` | animasyonu kare kare çeker, çünkü ekran görüntüsünde hareket görünmez |
+| `deal.mjs` | başlangıç sınırları dağıtır, böylece iki ürün aynı sayfaya dönüşmez |
+| `fonts.mjs` | web fontunun gerçekten var olduğunu ve ğ, ş, İ gibi harfleri içerdiğini kontrol eder |
+
+[Node.js](https://nodejs.org) 22 veya üstü ve bilgisayarda Chrome ya da Edge gerekir. Kurulacak paket yoktur. Tek başlarına da çalışırlar:
 
 ```
 node skills/make-better-ui/scripts/check.mjs https://example.com
-node skills/make-better-ui/scripts/film.mjs sayfa.html --click "#menu"
 ```
-
-### Animasyon
-
-Agent ekran görüntüsünde hareketi göremez, bu yüzden yaptığı animasyonlar çoğu zaman ortasında bozuktur. `film.mjs` sayfayı yavaşlatır ve kareleri yan yana dizer:
-
-![Aynı kartın bir sonraki sütuna geçişi, kare kare, skill'siz ve skill'li](docs/images/motion.webp)
-
-*Aynı istek, skill'siz ve skill'li. Üstte kart sütununun kenarında kesiliyor ve kararmış bir sayfanın altında kalıyor. Altta bütün hâlde ilerliyor. Filmde kartın yanında beliren fazladan nokta, tarifte sonradan düzeltildi.*
 
 ## İşe yarıyor mu?
 
-Aynı isteği aynı modele skill'li ve skill'siz verdik. Hangisinin hangisi olduğunu bilmeyen iki hakem seçti. Hakemler de yapay zekâ modeliydi.
+Aynı model aynı isteği skill'li ve skill'siz yaptı. Hangisinin hangisi olduğunu bilmeyen iki hakem daha iyi tasarımı seçti.
 
-| Tur | İstekler | Skill'li olan seçildi |
+| | Skill'siz | Skill'li |
 |---|---|---|
-| İlk sürüm | 8 (beş konu, iki model) | 6 |
-| Üçüncü sürüm | 4 yeni konu | 4 |
-| Dashboard'lar ve sakin bir sayfa | 4 | 4 |
-| Değişikliklerden sonra yine dashboard'lar | 4, biri yeni konu | 4 |
-| Son sürüm: tanıtım sayfası ve animasyonlu iş panosu | 2 yeni konu | 2 |
+| 22 karşılaştırmada iki hakemin de seçtiği | 2 | **20** |
+| Ölçülebilir hatası olan sayfa | 19'da 13 | **22'de 1** |
+| Sayfa başına ortanca süre | **1 dakika** | 8 dakika |
 
-İki hakem her seferinde aynı kazananı seçti.
+Hakemler yapay zekâ modeliydi, her istek bir kez denendi ve skill turlar arasında geliştirildi. Karşılaştırma hiç tasarım skill'i kullanmayan bir agent'la yapıldı, başka skill'lerle değil. Büyük modeller zaten iyi tasarladığı için onlarda kazanç daha az. Kaybettikleri ve görselleriyle bütün turlar [evals/results.md](evals/results.md) dosyasında (İngilizce).
 
-Bunu temkinli oku: her istek için tek deneme yapıldı, istek sayısı az, hakemler yapay zekâ ve skill turlar arasında geliştirildi. Karşılaştırma, **hiç** tasarım skill'i kullanmayan bir agent'la yapıldı, başka skill'lerle değil. Güçlü bir model, ayrıntılı bir tasarım isteğiyle skill olmadan da iyiydi. Skill'in kaybettikleri dahil bütün ayrıntılar [evals/results.md](evals/results.md) dosyasında (İngilizce).
+## Sorular
 
-![Koro, geliştirici aracı ve müze sayfaları, skill'siz ve skill'li](docs/images/pages.webp)
+**Hangi agent'larla çalışır?** Açık `SKILL.md` biçimini okuyan her agent'la. Claude Code ile denendi. Kurulum aracı Codex, Cursor ve Gemini CLI için de yerleştiriyor, ama oralarda tasarım denemesi yapılmadı.
 
-![Bir izleme servisi için sakin sayfa, skill'siz ve skill'li](docs/images/quiet.webp)
+**Hazır bileşen ya da sabit bir stil getiriyor mu?** Hayır. Senin teknolojini ve bileşenlerini kullanır, görünüm ürününden çıkar.
 
-## Sınırları
+**Daha pahalı mı?** Evet, yaklaşık iki kat token harcar, çünkü agent yaptığına bakıp düzeltir.
 
-- Daha uzun sürer ve daha çok token harcar. Sonnet ile denemelerimizde ortanca süre 1 dakika yerine 8 dakikaydı, token yaklaşık iki katına çıktı.
-- Kullanıcılarını tanımanın yerini tutmaz. Tasarımdaki örnek sayı, isim ve fiyatlar sen değiştirene kadar uydurmadır. Agent'a bunları listelemesi söylenir.
-- `check.mjs` ölçülebilen hataları bulur. Bir şeyin güzel olup olmadığını söyleyemez.
+**Neyi yapmaz?** Bir şeyin güzel olup olmadığını söyleyemez, yalnızca bozuk olup olmadığını söyler. Tasarımdaki isim, fiyat ve sayılar sen değiştirene kadar örnektir.
 
 ## Teşekkür
 
-Bu skill yazılırken herkese açık birkaç skill ve rehber okundu. Her birinden ne öğrenildiği [docs/sources.md](docs/sources.md) dosyasında.
+Herkese açık diğer tasarım skill'lerinden ne öğrenildiği [docs/sources.md](docs/sources.md) dosyasında. Piksel çizimler [codixel](https://github.com/mankidev/codixel) ile yapıldı.
 
 [MIT](LICENSE)

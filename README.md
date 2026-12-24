@@ -1,24 +1,21 @@
+<div align="center">
+
+<img src="docs/images/logo.svg" width="192" alt="Make better UI logo: a pixel art browser window with one watchful eye">
+
 # Make better UI
 
-A skill for AI agents that build user interfaces. It helps them design pages, apps and dashboards that look decided instead of generated.
+**A UI design skill for AI agents.**<br>
+Beautiful, professional interfaces instead of AI slop, because the agent looks at what it made.
 
-[Türkçe](README.tr.md)
+[Install](#install) · [How it works](#how-it-works) · [What it covers](#what-it-covers) · [Results](#does-it-work) · [Türkçe](README.tr.md)
 
-![Four dashboards made from the same request by the same model, without and with the skill](docs/images/dashboards.webp)
+</div>
 
-*Same request, same model, one attempt each. The empty panels in the second row on the left are what the agent delivered: it had not opened the page.*
+<br>
 
-## Why
+Ask an AI agent for a landing page and you get the same page as everyone else. Ask for a dashboard and you get four cards, a chart and a table.
 
-Ask an agent for a landing page and you get cream paper, a characterful serif, text on the left, a box on the right. Ask for a dashboard and you get four cards, a chart and a table. In our first test all eight pages had a cream background, whether the product was a bakery or a hospital ward.
-
-Telling a model what to avoid only moves it to the next habit. So this skill is a process:
-
-1. **Understand** who uses the screen, for which one job, and what the product actually *does*.
-2. **Find an idea** in that, not in the look of the trade. The agent writes down its first reflex and sets it aside. A small script deals starting constraints from outside its habits.
-3. **Decide in writing.** `DESIGN.md` records every choice with a reason that is true only for this product.
-4. **Build** the part that carries the idea first.
-5. **Look and fix.** The agent takes screenshots, opens them, names the three weakest things and changes them. At least twice.
+Make better UI gives the agent a design process: find one idea in what the product really does, write down every decision with its reason, build it, then open it in a browser and fix what is weak. It is for dashboards, landing pages, web apps, forms, charts and UI animations, in HTML, CSS, Tailwind, React, Vue or Svelte.
 
 ## Install
 
@@ -29,80 +26,96 @@ Telling a model what to avoid only moves it to the next habit. So this skill is 
 /plugin install make-better-ui@make-better-ui
 ```
 
-**Other agents, or by hand:** copy the folder `skills/make-better-ui` to where your agent looks for skills, for example `~/.claude/skills/` or `~/.agents/skills/`.
+**Codex, Cursor, Gemini CLI and other agents**
 
-The scripts need [Node.js](https://nodejs.org) 22 or newer, and an installed Chrome or Edge for the screenshots. There is nothing else to install. Without them the guides still work, but the agent cannot see its result.
+```
+npx skills add aclxkatirant/make-better-ui
+```
 
-## Use
+**By hand:** copy [`skills/make-better-ui`](skills/make-better-ui) into the folder where your agent looks for skills, such as `.agents/skills/` or `.claude/skills/`.
 
-Ask as you normally would:
+Then ask the way you always do:
 
 > Design an admin panel for our backup service. Dark, professional. We back up 24 servers every night.
 
-> This settings page looks generic. Improve it, but keep the menu.
+> This settings page looks generic. Make it better, but keep the menu.
 
-- Say **clean, minimal** or **professional**, or name a site you like, and the design stays quiet: neutral ground, one accent, precision. Dashboards are quiet by default.
-- What you ask for wins over the skill. If you want dark, a brand colour or a sidebar, you get it.
-- For a small fix the agent follows your existing design and skips the process.
+## How it works
 
-## What is inside
+<table>
+<tr>
+<td width="84" align="center"><img src="docs/images/step-understand.svg" width="54" alt=""></td>
+<td><b>Understand.</b> Who uses this screen, for which one job, and what does the product actually do?</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-idea.svg" width="54" alt=""></td>
+<td><b>Find an idea.</b> The agent names its first reflex and sets it aside. A small script deals starting limits from outside its habits.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-decide.svg" width="54" alt=""></td>
+<td><b>Decide in writing.</b> <code>DESIGN.md</code> holds each choice of type, colour, layout and motion, with a reason that is true only for this product.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-build.svg" width="54" alt=""></td>
+<td><b>Build.</b> The part that carries the idea comes first, at full quality, with real content and every state.</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/step-look.svg" width="54" alt=""></td>
+<td><b>Look, then fix.</b> The agent opens screenshots of its page, names the three weakest things and changes them. At least twice.</td>
+</tr>
+</table>
 
-| Part | For |
+What you ask for always wins. If you want dark, your brand colour or a sidebar, you get it. Say *clean*, *minimal* or *professional*, or name a site you like, and the design stays quiet. For a small fix the agent follows your existing design and skips the process.
+
+## What it covers
+
+| | |
 |---|---|
-| [SKILL.md](skills/make-better-ui/SKILL.md) | the process |
-| [references](skills/make-better-ui/references) | guides that are read when needed: direction, type, colour, composition, material, imagery, charts, motion, writing, quiet designs, the finishing pass, critique, redesign |
-| surface guides | landing pages, dashboards, apps, forms, phones |
-| [studies.md](skills/make-better-ui/references/studies.md) | what resend.com, vercel.com, cloudflare.com, apple.com, netflix.com and others do, read from their code |
-| [motion-recipes.html](skills/make-better-ui/assets/motion-recipes.html) | a running page with animations to take from: menus, tabs, dialogs, cards that change columns, rolling digits |
-| `deal.mjs` | starting constraints from outside the model's habits |
-| `look.mjs` | screenshots at desktop and phone size, in slices, and blurred |
-| `film.mjs` | films an animation frame by frame, so that the agent can look at it |
-| `check.mjs` | contrast, overflow, clipped or colliding text, charts, focus, fonts, and questions about habits |
-| `fonts.mjs` | checks that a Google font exists and has the letters you need, such as ğ, ş, İ |
+| **Screens** | [dashboards and admin panels](skills/make-better-ui/references/surface-dashboard.md), [landing pages](skills/make-better-ui/references/surface-landing.md), [web apps](skills/make-better-ui/references/surface-app.md), [forms](skills/make-better-ui/references/surface-form.md), [phones](skills/make-better-ui/references/surface-mobile.md) |
+| **Craft** | [typography](skills/make-better-ui/references/typography.md), [colour and dark mode](skills/make-better-ui/references/color.md), [layout](skills/make-better-ui/references/composition.md), [charts](skills/make-better-ui/references/charts.md), [imagery](skills/make-better-ui/references/imagery.md), [interface text](skills/make-better-ui/references/writing.md) |
+| **Animation** | [when and how things move](skills/make-better-ui/references/motion.md), with [recipes that run](skills/make-better-ui/assets/motion-recipes.html): menus, tabs, dialogs, cards that change columns, rolling digits |
+| **Existing pages** | [redesign without losing what works](skills/make-better-ui/references/redesign.md), [finishing](skills/make-better-ui/references/finish.md), [critique](skills/make-better-ui/references/critique.md) |
 
-The checker and the camera also work on their own:
+### Tools that give the agent eyes
+
+| Script | What it does |
+|---|---|
+| `look.mjs` | takes screenshots at desktop and phone size, in slices, and blurred to test the hierarchy |
+| `check.mjs` | measures contrast, overflow, clipped text, chart labels, focus and fonts |
+| `film.mjs` | films an animation frame by frame, because a screenshot shows no motion |
+| `deal.mjs` | deals starting limits, so that two products do not end up with the same page |
+| `fonts.mjs` | checks that a web font exists and has the letters you need, such as ğ, ş, İ |
+
+They need [Node.js](https://nodejs.org) 22 or newer and an installed Chrome or Edge. There are no packages to install. They also work on their own:
 
 ```
 node skills/make-better-ui/scripts/check.mjs https://example.com
-node skills/make-better-ui/scripts/film.mjs page.html --click "#menu"
 ```
-
-### Animation
-
-An agent cannot see movement in a screenshot, so its animations are often broken in the middle. `film.mjs` slows the page down and lays the frames side by side:
-
-![The same card moving to the next column, frame by frame, without and with the skill](docs/images/motion.webp)
-
-*The same request, answered without and with the skill. Above, the card is cut off at the edge of its column, under a dimmed page. Below, it stays whole. The film also shows a stray dot beside the card, which has been fixed in the recipe since.*
 
 ## Does it work?
 
-We gave the same request to the same model with and without the skill, and asked two judges, who did not know which was which, to choose. The judges were AI models as well.
+The same model got the same request with and without the skill. Two judges, who did not know which was which, chose the better design.
 
-| Round | Requests | Skill preferred |
+| | Without | With |
 |---|---|---|
-| First version | 8 (five subjects, two models) | 6 |
-| Third version | 4 new subjects | 4 |
-| Dashboards and a quiet page | 4 | 4 |
-| Dashboards again, after changes | 4, one of them new | 4 |
-| Latest version: a landing page and an animated job board | 2 new subjects | 2 |
+| Chosen by both judges, of 22 comparisons | 2 | **20** |
+| Pages with a measurable fault | 13 of 19 | **1 of 22** |
+| Median time per page | **1 minute** | 8 minutes |
 
-Both judges chose the same winner every time.
+The judges were AI models, each request was tried once, and the skill was improved between rounds. It was compared with an agent that uses no design skill, not with other skills. Large models gain less, because they design well already. Every round, with its losses and pictures, is in [evals/results.md](evals/results.md).
 
-Read this with care: one attempt per request, few requests, AI judges, and the skill was improved between the rounds. The comparison is with an agent that uses **no** design skill, not with other skills. A strong model with a detailed design prompt was already good without it. The details, including what the skill lost, are in [evals/results.md](evals/results.md).
+## Questions
 
-![Pages for a choir, a developer tool and a museum, without and with the skill](docs/images/pages.webp)
+**Which agents does it work with?** Any agent that reads the open `SKILL.md` format. It was tested with Claude Code. The installer also places it for Codex, Cursor and Gemini CLI, but no designs were tested there.
 
-![A quiet page for a monitoring service, without and with the skill](docs/images/quiet.webp)
+**Does it bring a component library or a fixed style?** No. It uses your stack and your components, and the look comes from your product.
 
-## Limits
+**Does it cost more?** Yes, about twice the tokens, because the agent looks at its work and corrects it.
 
-- It takes longer and uses more tokens. In our runs with Sonnet the median was 8 minutes instead of 1, and about twice the tokens.
-- It does not replace knowing your users. Sample figures, names and prices in a design are invented until you replace them. The agent is told to list them.
-- `check.mjs` finds measurable faults. It cannot tell whether something is beautiful.
+**What does it not do?** It cannot tell you whether something is beautiful, only whether it is broken. Names, prices and figures in a design are examples until you replace them.
 
 ## Thanks
 
-Several public skills and guides were read while this one was written. What was learned from each is in [docs/sources.md](docs/sources.md).
+What was learned from other public design skills is in [docs/sources.md](docs/sources.md). The pixel art was drawn with [codixel](https://github.com/mankidev/codixel).
 
 [MIT](LICENSE)

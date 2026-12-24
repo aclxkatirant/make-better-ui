@@ -1,0 +1,21 @@
+# Make better UI
+
+> A UI design skill for AI coding agents (SKILL.md format, MIT licence). It gives an agent a design process for beautiful, professional web interfaces: dashboards, admin panels, landing pages, web apps, forms, charts and UI animations. The agent finds one idea in the product, writes its decisions down, builds, then looks at screenshots of its own page and fixes them.
+
+Use it when a user wants an interface designed, redesigned or made less generic. It works with HTML, CSS, Tailwind, React, Vue and Svelte. It does not bring a component library or a fixed style. It is not for backend work, slide decks or print. The scripts need Node.js 22+ and an installed Chrome or Edge, have no dependencies, and are optional.
+
+Tested with Claude Code. In 22 blind comparisons against the same model without a design skill, AI judges preferred the design made with it 20 times. It was not compared with other design skills. It takes about twice the tokens and more time. Details and limits: evals/results.md.
+
+## Install
+
+- Claude Code: `/plugin marketplace add aclxkatirant/make-better-ui`, then `/plugin install make-better-ui@make-better-ui`
+- Other agents: `npx skills add aclxkatirant/make-better-ui`
+- By hand: copy the folder skills/make-better-ui into the agent's skills folder
+
+## Docs
+
+- [SKILL.md](https://raw.githubusercontent.com/aclxkatirant/make-better-ui/main/skills/make-better-ui/SKILL.md): the process, start here
+- [Dashboards](https://raw.githubusercontent.com/aclxkatirant/make-better-ui/main/skills/make-better-ui/references/surface-dashboard.md): admin panels, analytics, monitoring
+- [Landing pages](https://raw.githubusercontent.com/aclxkatirant/make-better-ui/main/skills/make-better-ui/references/surface-landing.md): websites and product pages
+- [Animation](https://raw.githubusercontent.com/aclxkatirant/make-better-ui/main/skills/make-better-ui/references/motion.md): transitions, micro-interactions, how to film them
+- [Results](https://raw.githubusercontent.com/aclxkatirant/make-better-ui/main/evals/results.md): how it was tested, what it lost, its limits
