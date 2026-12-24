@@ -73,6 +73,7 @@ A separate agent saw all first-round pages without and with the skill, and count
 - One of the pages without the skill (shop) was broken, which decided that pair.
 - A larger model that was asked for "really well designed" pages was already good without the skill. Four of its five pages were reviewed. The skill was not compared on that model.
 - It was not compared with other design skills.
+- The changes made after the last round (less visible placeholders, the check for hidden actions, the corrected recipe) were checked by hand and by the scripts, but no agent has worked with them yet.
 - Nobody tested the designs with real users, screen readers or real phones.
 
 ## Cost
